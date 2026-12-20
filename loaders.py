@@ -43,15 +43,6 @@ class DataLoader:
         with open(self.base / "org" / "vendors.csv") as f:
             return list(csv.DictReader(f))
 
-    def load_policies(self):
-        """Load all policy files from policies/ directory."""
-        policies = {}
-        policy_dir = self.base / "policies"
-        for f in policy_dir.glob("*.md"):
-            with open(f) as fp:
-                policies[f.stem] = fp.read()
-        return policies
-
 
 def extract_amount(text):
     """Extract monetary amount from free text (handles INR formats: 70,000 and 1,80,000)."""

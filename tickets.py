@@ -21,8 +21,8 @@ class TicketSystem:
         self.data_dir = Path(data_dir or "data")
         self.tickets_file = self.data_dir / "tickets.json"
         self.tickets_file.parent.mkdir(parents=True, exist_ok=True)
-        self.tickets = self._load_tickets()
         self.employees = self._load_employees()
+        self.tickets = self._load_tickets()
 
     def _load_employees(self):
         users_file = self.data_dir / "users.json"
@@ -36,13 +36,21 @@ class TicketSystem:
         if self.tickets_file.exists():
             with open(self.tickets_file) as f:
                 data = json.load(f)
-                if 'workflow_stage' not in data.get('tickets', {}).get('T0001', {}):
-                    for tid, t in data.get('tickets', {}).items():
-                        t['workflow_stage'] = 'submitted'
-                        if 'work_history' not in t:
-                            t['work_history'] = []
-                        if 'current_approver' not in t:
-                            t['current_approver'] = None
+                for tid, t in data.get('tickets', {}).items():
+                    t.setdefault('workflow_stage', 'submitted')
+                    t.setdefault('work_history', [])
+                    t.setdefault('history', [])
+                    t.setdefault('notifications_sent', [])
+                    if 'current_approver' not in t:
+                        t['current_approver'] = t.get('approvers', [None])[0] if t.get('approvers') else None
+                    if 'requester_name' not in t and 'requester_id' in t:
+                        requester = self.employees.get(t['requester_id'], {})
+                        t['requester_name'] = requester.get('name', t['requester_id'])
+                    if 'department' not in t and 'requester_id' in t:
+                        requester = self.employees.get(t['requester_id'], {})
+                        t['department'] = requester.get('department', 'Unknown')
+                    if 'last_activity' not in t:
+                        t['last_activity'] = t.get('created_at', '')
                 return data
         return {"tickets": {}, "next_id": 1}
 

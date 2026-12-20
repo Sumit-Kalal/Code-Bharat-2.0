@@ -456,11 +456,6 @@
             font-size: 0.85rem;
         }
 
-        .policy-layout {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
         .compose-layout {
             display: grid;
             grid-template-columns: 1fr 380px;
@@ -594,6 +589,11 @@
         </div>
     </div>
 
+    <!-- Server-side rendered ticket ID for direct /requests/:id navigation -->
+    <script>
+        var selectedTicketId = {{ request_id if request_id else 'null' }};
+    </script>
+
     <header>
         <div class="brand">
             <div class="brand-logo">CP</div>
@@ -610,12 +610,11 @@
     </header>
 
     <nav class="tabs">
-        <button class="tab-btn active" onclick="switchTab('dashboard', this)">Dashboard</button>
-        <button class="tab-btn" onclick="switchTab('compose', this)">Smart Request</button>
-        <button class="tab-btn" onclick="switchTab('tickets', this)">My Requests</button>
-        <button class="tab-btn" onclick="switchTab('pending', this)">Pending</button>
-        <button class="tab-btn" onclick="switchTab('bottlenecks', this)">Delay Analysis</button>
-        <button class="tab-btn" onclick="switchTab('policy', this)">Policy AI</button>
+        <button class="tab-btn {% if selected_tab == 'dashboard' or not selected_tab %}active{% endif %}" onclick="switchTab('dashboard', this)">Dashboard</button>
+        <button class="tab-btn {% if selected_tab == 'compose' %}active{% endif %}" onclick="switchTab('compose', this)">Smart Request</button>
+        <button class="tab-btn {% if selected_tab == 'tickets' %}active{% endif %}" onclick="switchTab('tickets', this)">My Requests</button>
+        <button class="tab-btn {% if selected_tab == 'pending' %}active{% endif %}" onclick="switchTab('pending', this)">Pending</button>
+        <button class="tab-btn {% if selected_tab == 'bottlenecks' %}active{% endif %}" onclick="switchTab('bottlenecks', this)">Delay Analysis</button>
     </nav>
 
     <main>
@@ -728,25 +727,6 @@
             </div>
         </section>
 
-        <section id="tab-policy" class="tab-content">
-            <div class="policy-layout">
-                <div class="section-header">
-                    <h2 class="section-title">Policy Knowledge Assistant</h2>
-                    <p class="section-desc">Resolve questions from corporate policies P01-P10</p>
-                </div>
-
-                <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
-                    <input id="policyQuery" type="text" class="form-input" placeholder="e.g. What is the limit for buying a keyboard without approval?" onkeypress="handlePolicyKey(event)">
-                    <button class="btn" onclick="askPolicy()">Ask AI</button>
-                </div>
-
-                <div id="policyResponse" class="form-card" style="display: none;">
-                    <h4 style="color: var(--primary-blue); margin-bottom: 0.75rem;" id="policyDocTitle">Policy Source</h4>
-                    <pre id="policyDocBody" style="white-space: pre-wrap; font-size: 0.9rem; color: #475569; line-height: 1.5;"></pre>
-                </div>
-            </div>
-        </section>
-
         <section id="tab-pending" class="tab-content">
             <div class="section-header">
                 <div>
@@ -823,6 +803,7 @@
 
                 loadTickets();
                 loadBottlenecks();
+                loadPending();
 
                 // Handle direct navigation to /requests/:ticketId
                 const errorEl = document.getElementById('errorMessage');
@@ -882,6 +863,9 @@
                     (t.approvers && t.approvers.includes(currentAuthUser))
                 );
 
+                // Update KPI for my requests
+                document.getElementById('kpiMyRequests').textContent = userTickets.length;
+
                 if (userTickets.length === 0) {
                     container.innerHTML = '';
                     emptyMsg.style.display = 'block';
@@ -918,22 +902,28 @@
 
                     const actionsHtml = (isApprover && t.status === 'open') ? `
                         <div class="ticket-actions">
-                            <button class="btn btn-success" onclick="showApprovalModal('${t.id}', 'approve')">Approve</button>
-                            <button class="btn btn-danger" onclick="showApprovalModal('${t.id}', 'reject')">Reject</button>
-                            <button class="btn" onclick="showApprovalModal('${t.id}', 'request_info')">Request Info</button>
+                            <button class="btn btn-success" onclick="redirectToTicketDetail('${t.id}')">Approve</button>
+                            <button class="btn btn-danger" onclick="rejectTicket('${t.id}')">Reject</button>
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">Request Info</button>
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">View Details</button>
                         </div>
                     ` : (isRequester && t.status === 'open') ? `
                         <div class="ticket-actions">
-                            <button class="btn" onclick="showCommentModal('${t.id}')">Add Comment</button>
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">Add Comment</button>
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">View Details</button>
                         </div>
                     ` : (t.status === 'approved' || t.status === 'rejected') ? `
                         <div class="ticket-actions">
-                            <button class="btn" onclick="viewTicketDetail('${t.id}')">View Details</button>
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">View Details</button>
                         </div>
-                    ` : '';
+                    ` : `
+                        <div class="ticket-actions">
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">View Details</button>
+                        </div>
+                    `;
 
                     return `
-                        <div class="ticket-card" onclick="viewTicketDetail('${t.id}')" style="cursor: pointer;">
+                        <div class="ticket-card" onclick="redirectToTicketDetail('${t.id}')" style="cursor: pointer;">
                             <div class="ticket-header">
                                 <div>
                                     <span class="ticket-id">${t.id}</span>
@@ -1107,99 +1097,31 @@
             if (reasonInput) reasonInput.value = '';
         }
 
-        async function viewTicketDetail(ticketId) {
-            // Get ticket from global cache or fetch it
-            let ticket = window.allTickets ? window.allTickets.find(t => t.id === ticketId) : null;
+        async function redirectToTicketDetail(ticketId) {
+            window.location.href = '/requests/' + ticketId;
+        }
 
-            if (!ticket) {
-                try {
-                    const res = await fetch('/api/tickets');
-                    if (res.ok) {
-                        const tickets = await res.json();
-                        window.allTickets = tickets;
-                        ticket = tickets.find(t => t.id === ticketId);
-                    }
-                } catch (e) {
-                    console.error('Error fetching ticket:', e);
-                }
-            }
-
-            if (!ticket) {
-                alert('Ticket not found');
+        async function rejectTicket(ticketId) {
+            const reason = prompt('Please provide a reason for rejection:');
+            if (!reason) {
+                alert('Rejection reason is required.');
                 return;
             }
-
-            const modal = document.getElementById('ticketDetailModal');
-            const title = document.getElementById('detailTitle');
-            const content = document.getElementById('detailContent');
-
-            const approver = (ticket.approvers || []).map(a => employees[a] || { name: a, department: '' });
-            const currentUserId = currentAuthUser;
-            const isApprover = ticket.approvers && ticket.approvers.includes(currentUserId);
-            const isRequester = ticket.requester_id === currentUserId;
-            const requester = employees[ticket.requester_id] || { name: ticket.requester_id, department: '' };
-
-            const statusBadge = '<span class="badge badge-' + (ticket.status === 'rejected' ? 'rejected' : (ticket.status === 'approved' ? 'approved' : 'awaiting')) + '">' + ticket.status.replace('_', ' ').toUpperCase() + '</span>';
-
-            const canApprove = isApprover && ticket.status === 'open';
-
-            title.textContent = ticket.title + ' - Details';
-
-            content.innerHTML = `
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Ticket ID</div>
-                        <div style="font-weight: 500;">${ticket.id}</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Status</div>
-                        <div>${statusBadge}</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Requester</div>
-                        <div style="font-weight: 500;">${requester.name} (${requester.department})</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Assigned To</div>
-                        <div style="font-weight: 500;">${approver.length > 0 ? approver[0].name : 'Unassigned'}</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Amount</div>
-                        <div style="font-weight: 500;">${ticket.amount ? '₹' + ticket.amount.toLocaleString() : 'Unspecified'}</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Created</div>
-                        <div style="font-weight: 500;">${ticket.created_at ? new Date(ticket.created_at).toLocaleDateString() : 'N/A'}</div>
-                    </div>
-                </div>
-                <div style="margin-bottom: 1rem;">
-                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Description</div>
-                    <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary-blue);">
-                        ${ticket.body}
-                    </div>
-                </div>
-                <div style="margin-bottom: 1rem;">
-                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Approval Chain</div>
-                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        ${approver.length > 0 ? approver.map(a => '<span class="chain-step">' + (a.name || a) + '</span>').join(' → <span class="chain-arrow">→</span>') : '<span class="chain-step">No Approver</span>'}
-                    </div>
-                </div>
-                ${canApprove ? `
-                    <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 1rem;">
-                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Actions</div>
-                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                            <button class="btn btn-success" onclick="showApprovalModal('${ticket.id}', 'approve')">Approve</button>
-                            <button class="btn btn-danger" onclick="showApprovalModal('${ticket.id}', 'reject')">Reject</button>
-                            <button class="btn" onclick="showApprovalModal('${ticket.id}', 'request_info')">Request Info</button>
-                        </div>
-                    </div>
-                ` : ''}
-                <div style="text-align: right; margin-top: 1rem;">
-                    <button class="btn" onclick="closeTicketDetail()">Close</button>
-                </div>
-            `;
-
-            modal.style.display = 'flex';
+            try {
+                const res = await fetch('/api/tickets/' + ticketId + '/action', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'reject', reason: reason })
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.error || 'Rejection failed');
+                }
+                loadTickets();
+                loadPending();
+            } catch (e) {
+                alert('Error rejecting ticket: ' + e.message);
+            }
         }
 
         function onBodyInput() {
@@ -1227,9 +1149,6 @@
                 if (analysis.flag) {
                     alertBox.style.display = 'block';
                     alertBox.textContent = analysis.flag;
-                } else if (analysis.policy_match) {
-                    alertBox.style.display = 'block';
-                    alertBox.textContent = 'Governed by Policy: ' + analysis.policy_match;
                 } else {
                     alertBox.style.display = 'none';
                 }
@@ -1257,12 +1176,6 @@
             document.getElementById('reqBody').value = '';
             switchTab('tickets');
             loadTickets();
-        }
-
-        function handlePolicyKey(e) {
-            if (e.key === 'Enter') {
-                askPolicy();
-            }
         }
 
         async function loadBottlenecks() {
@@ -1298,6 +1211,9 @@
 
                 loadingIndicator.style.display = 'none';
 
+                // Update dashboard KPI with pending count
+                document.getElementById('kpiPending').textContent = pending.length;
+
                 if (!pending || pending.length === 0) {
                     emptyMsg.style.display = 'block';
                     return;
@@ -1322,7 +1238,6 @@
                     'open': 'badge-awaiting',
                     'awaiting_approval': 'pending-badge',
                     'awaiting_ack': 'awaiting-biz-badge',
-                    'awaiting_info': 'awaiting-rev-badge',
                     'awaiting_info': 'awaiting-rev-badge',
                     'in_review': 'in-review-badge',
                     'in_progress': 'badge-in-progress',
@@ -1381,7 +1296,7 @@
                                 ${t.amount ? `<div style="margin-top: 0.5rem; font-size: 0.85rem;"><span style="color: var(--text-muted);">Amount:</span> <strong style="color: var(--text-dark);">₹${t.amount.toLocaleString()}</strong></div>` : ''}
                             </div>
                         </div>
-                        <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.9rem;" onclick="viewRequestDetails('${t.id}', '${t.status}', '${t.requester_id}')">View Details</button>
+                        <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.9rem;" onclick="window.location.href='/requests/${t.id}'">View Details</button>
                     `;
                     container.appendChild(card);
                 }
@@ -1392,111 +1307,31 @@
             }
         }
 
-        async function viewRequestDetails(ticketId, ticketStatus, ticketRequesterId) {
-            // Fetch ticket details for the modal
-            let ticket = null;
-            try {
-                const res = await fetch('/api/tickets/' + ticketId);
-                if (res.ok) {
-                    ticket = await res.json();
-                }
-            } catch (e) {
-                console.error('Error fetching ticket:', e);
-            }
-
-            if (!ticket) {
-                alert('Ticket not found or access denied');
-                return;
-            }
-
-            const modal = document.getElementById('ticketDetailModal');
-            const title = document.getElementById('detailTitle');
-            const content = document.getElementById('detailContent');
-
-            const approver = (ticket.approvers || []).map(a => employees[a] || { name: a, department: '' });
-            const currentUserId = currentAuthUser;
-            const isApprover = ticket.approvers && ticket.approvers.includes(currentUserId);
-            const isRequester = ticket.requester_id === currentUserId;
-            const requester = employees[ticket.requester_id] || { name: ticket.requester_id, department: '' };
-
-            const statusBadge = '<span class="badge badge-' + (ticket.status === 'rejected' ? 'rejected' : (ticket.status === 'approved' ? 'approved' : (ticket.status === 'awaiting_info' ? 'awaiting-rev-badge' : 'badge-awaiting'))) + '">' + ticket.status.replace('_', ' ').toUpperCase() + '</span>';
-
-            const canApprove = isApprover && ticket.status === 'open';
-
-            title.textContent = ticket.title + ' - Details';
-
-            content.innerHTML = `
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Ticket ID</div>
-                        <div style="font-weight: 500;">${ticket.id}</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Status</div>
-                        <div>${statusBadge}</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Requester</div>
-                        <div style="font-weight: 500;">${requester.name} (${requester.department})</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Assigned To</div>
-                        <div style="font-weight: 500;">${approver.length > 0 ? approver[0].name : 'Unassigned'}</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Amount</div>
-                        <div style="font-weight: 500;">${ticket.amount ? '₹' + ticket.amount.toLocaleString() : 'Unspecified'}</div>
-                    </div>
-                    <div>
-                        <div style="font-size: 0.85rem; color: var(--text-muted);">Created</div>
-                        <div style="font-weight: 500;">${ticket.created_at ? new Date(ticket.created_at).toLocaleDateString() : 'N/A'}</div>
-                    </div>
-                </div>
-                <div style="margin-bottom: 1rem;">
-                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Description</div>
-                    <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary-blue);">
-                        ${ticket.body}
-                    </div>
-                </div>
-                <div style="margin-bottom: 1rem;">
-                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Approval Chain</div>
-                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        ${approver.length > 0 ? approver.map(a => '<span class="chain-step">' + (a.name || a) + '</span>').join(' → <span class="chain-arrow">→</span>') : '<span class="chain-step">No Approver</span>'}
-                    </div>
-                </div>
-                ${canApprove ? `
-                    <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 1rem;">
-                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Actions</div>
-                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                            <button class="btn btn-success" onclick="showApprovalModal('${ticket.id}', 'approve')">Approve</button>
-                            <button class="btn btn-danger" onclick="showApprovalModal('${ticket.id}', 'reject')">Reject</button>
-                            <button class="btn" onclick="showApprovalModal('${ticket.id}', 'request_info')">Request Info</button>
-                        </div>
-                    </div>
-                ` : ''}
-                <div style="text-align: right; margin-top: 1rem;">
-                    <button class="btn" onclick="closeTicketDetail()">Close</button>
-                </div>
-            `;
-
-            modal.style.display = 'flex';
+        async function viewTicketDetail(ticketId) {
+            window.location.href = '/requests/' + ticketId;
         }
 
-        async function askPolicy() {
-            const q = document.getElementById('policyQuery').value;
-            if (!q.trim()) return;
-
-            const res = await fetch('/api/policy/ask', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ question: q })
-            });
-            const answer = await res.json();
-
-            const box = document.getElementById('policyResponse');
-            box.style.display = 'block';
-            document.getElementById('policyDocTitle').textContent = answer.policy || 'General Knowledge';
-            document.getElementById('policyDocBody').textContent = answer.answer;
+        async function rejectTicket(ticketId) {
+            const reason = prompt('Please provide a reason for rejection:');
+            if (!reason) {
+                alert('Rejection reason is required.');
+                return;
+            }
+            try {
+                const res = await fetch('/api/tickets/' + ticketId + '/action', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'reject', reason: reason })
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.error || 'Rejection failed');
+                }
+                loadTickets();
+                loadPending();
+            } catch (e) {
+                alert('Error rejecting ticket: ' + e.message);
+            }
         }
 
         async function logout() {
@@ -1522,9 +1357,9 @@
             }
 
             if (ticketId) {
-                switchTab('requests', document.querySelector('.tab-btn[onclick*="requests"]'));
+                switchTab('tickets');
                 setTimeout(() => {
-                    viewRequestDetails(ticketId);
+                    redirectToTicketDetail(ticketId);
                 }, 100);
             }
         }

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Details - CommPulse AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background: linear-gradient(135deg, #5089aa 0%, #f5f7f9 100%); color: #183344; min-height: 100vh; }
+        header { background: var(--primary-blue, #5089aa); border-bottom: 1px solid #dce8ee; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; }
+        .brand { display: flex; align-items: center; gap: 0.75rem; }
+        .brand-logo { background: linear-gradient(135deg, #5089aa, #fecdd6); width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 1.1rem; }
+        .brand-title { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.025em; }
+        .btn-back { background: rgba(255, 255, 255, 0.15); color: white; border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .btn-back:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(255, 255, 255, 0.3); }
+        main { flex: 1; padding: 2rem; max-width: 1400px; margin: 0 auto; width: 100%; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+        .section-title { font-size: 1.8rem; font-weight: 700; color: #183344; }
+        .card { background: white; border: 1px solid #dce8ee; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); margin-bottom: 1.5rem; }
+        .card-title { font-size: 1.1rem; font-weight: 600; color: #405766; margin-bottom: 1rem; }
+        .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .field { display: flex; flex-direction: column; }
+        .field-label { font-size: 0.75rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem; }
+        .field-value { font-size: 0.95rem; font-weight: 500; color: #183344; }
+        .badge { padding: 3px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .badge-pending { background: #fee2e2; color: #991b1b; }
+        .badge-approved { background: #dcfce7; color: #166534; }
+        .badge-rejected { background: #fee2e2; color: #991b1b; }
+        .badge-in-progress { background: #dbeafe; color: #1e40af; }
+        .badge-awaiting { background: #fee2e2; color: #991b1b; }
+        .body-text { background: #f8fafc; padding: 1rem; border-radius: 8px; border-left: 4px solid #5089aa; font-size: 0.9rem; color: #475569; margin-top: 0.5rem; }
+        .timeline-item { display: flex; align-items: flex-start; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid #f1f5f9; }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-step { flex: 0 0 120px; font-weight: 600; font-size: 0.8rem; color: #64748b; }
+        .timeline-step.completed { color: #16a34a; }
+        .timeline-step.active { color: #2563eb; }
+        .timeline-content { flex: 1; }
+        .timeline-action { font-size: 0.85rem; color: #183344; }
+        .timeline-time { font-size: 0.75rem; color: #94a3b8; margin-top: 0.25rem; }
+        .approval-panel { border-top: 1px solid #e2e8f0; padding-top: 1rem; margin-top: 1rem; }
+        .btn { background: linear-gradient(135deg, #5089aa, #fecdd6); color: white; border: none; padding: 0.7rem 1.5rem; border-radius: 8px; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15); }
+        .btn-success { background: linear-gradient(135deg, #10b981, #047857); }
+        .btn-success:hover { box-shadow: 0 8px 15px rgba(16, 185, 129, 0.3); }
+        .btn-danger { background: linear-gradient(135deg, #ef4444, #dc2626); }
+        .btn-danger:hover { box-shadow: 0 8px 15px rgba(239, 68, 68, 0.3); }
+        .form-group { margin-bottom: 1rem; }
+        .form-label { display: block; font-size: 0.85rem; font-weight: 600; color: #183344; margin-bottom: 0.5rem; }
+        .form-textarea, .form-input { width: 100%; background: white; border: 1.5px solid #dce8ee; color: #183344; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.95rem; outline: none; transition: border-color 0.2s, box-shadow: 0.2s; }
+        .form-textarea:focus, .form-input:focus { border-color: #5089aa; box-shadow: 0 0 0 3px rgba(80, 137, 170, 0.15); }
+        .form-textarea { resize: vertical; min-height: 100px; }
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; }
+        .modal { background: white; border-radius: 12px; padding: 1.75rem; width: 100%; max-width: 480px; }
+        .modal-title { font-size: 1.2rem; font-weight: 600; color: #183344; margin-bottom: 1rem; }
+        .close-btn { background: rgba(0,0,0,0.05); color: #64748b; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.85rem; }
+        .close-btn:hover { background: rgba(0,0,0,0.1); }
+        @media (max-width: 1024px) { main { padding: 1rem; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <div class="brand-logo">CP</div>
+            <div>
+                <span class="brand-title">CommPulse AI</span>
+                <span class="brand-tag">Corporate Communication Optimizer</span>
+            </div>
+        </div>
+        <a href="/" class="btn-back">← Back to Dashboard</a>
+    </header>
+
+    <main>
+        <div class="section-header">
+            <div>
+                <h2 class="section-title" id="detailTitle">Request Details</h2>
+                <p class="section-desc">View and manage this request</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Request Overview</div>
+            <div class="two-col">
+                <div class="field">
+                    <span class="field-label">Request ID</span>
+                    <span class="field-value" id="fieldRequestId">{{ ticket.id }}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Status</span>
+                    <span class="field-value"><span class="badge badge-{{ 'pending' if ticket.status == 'open' else 'approved' if ticket.status == 'approved' else 'rejected' }}">{{ ticket.status.replace('_', ' ').upper() }}</span></span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Title</span>
+                    <span class="field-value" id="fieldTitle">{{ ticket.title }}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Priority</span>
+                    <span class="field-value" id="fieldPriority">{% if ticket.amount and ticket.amount > 100000 %}High{% elif ticket.amount and ticket.amount > 50000 %}Medium{% else %}Normal{% endif %}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Requester</span>
+                    <span class="field-value" id="fieldRequester">{{ (employees[ticket.requester_id].name if ticket.requester_id in employees and employees[ticket.requester_id].name else ticket.requester_id) }}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Department</span>
+                    <span class="field-value" id="fieldDepartment">{{ (employees[ticket.requester_id].department if ticket.requester_id in employees and employees[ticket.requester_id].department else 'N/A') }}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Amount</span>
+                    <span class="field-value" id="fieldAmount">{% if ticket.amount %}₹{{ ticket.amount|int }}{% else %}Unspecified{% endif %}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Submitted</span>
+                    <span class="field-value" id="fieldCreated">{{ ticket.created_at[:10] if ticket.created_at else 'N/A' }}</span>
+                </div>
+            </div>
+            <div style="margin-top: 1rem;">
+                <span class="field-label">Description</span>
+                <div class="body-text">{{ ticket.body }}</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Assignment Information</div>
+            <div class="two-col">
+                <div class="field">
+                    <span class="field-label">Responsible Department</span>
+                    <span class="field-value" id="fieldDepartment2">{{ (employees[ticket.requester_id].department if ticket.requester_id in employees and employees[ticket.requester_id].department else 'N/A') }}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Currently Assigned</span>
+                    <span class="field-value" id="fieldAssignee">{{ ticket.requester_name if ticket.requester_name else ticket.requester_id }}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Approver</span>
+                    <span class="field-value" id="fieldApprover">{% if ticket.approvers %}{% set approvers = ticket.approvers %}{% for approver in approvers %}{% if approver in employees %}{{ employees[approver].name }}{% else %}{{ approver }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}None{% endif %}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Current Request Holder</span>
+                    <span class="field-value" id="fieldHolder">{% if ticket.approvers and ticket.approvers[0] %}{% if ticket.approvers[0] in employees %}{{ employees[ticket.approvers[0]].name }}{% else %}{{ ticket.approvers[0] }}{% endif %}{% else %}None{% endif %}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Last Action</span>
+                    <span class="field-value" id="fieldLastAction">{% if ticket.history and ticket.history|length > 0 %}{{ ticket.history[-1].action if ticket.history else 'None' }}{% else %}None{% endif %}</span>
+                </div>
+                <div class="field">
+                    <span class="field-label">Next Required Action</span>
+                    <span class="field-value" id="fieldNextAction">{% if ticket.status == 'open' %}Approval{% elif ticket.status == 'awaiting_info' %}Provide Information{% elif ticket.status == 'approved' %}Work in Progress{% elif ticket.status == 'rejected' %}Closed{% else %}{{ ticket.status.replace('_', ' ').title() }}{% endif %}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Request Progress Timeline</div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                {% set stages = [{'name': 'submitted', 'label': 'Submitted', 'completed': True}, {'name': 'classified', 'label': 'AI Classification', 'completed': True}, {'name': 'routed', 'label': 'Department Assignment', 'completed': True}, {'name': 'assigned', 'label': 'Authority Assignment', 'completed': True}] %}
+                {% if ticket.status == 'approved' or ticket.status == 'in_progress' or ticket.status == 'resolved' or ticket.status == 'closed' %}
+                {% set stages = stages + [{'name': 'awaiting_ack', 'label': 'Acknowledgement', 'completed': ticket.status in ['approved', 'in_progress', 'resolved', 'closed']}] %}
+                {% else %}
+                {% set stages = stages + [{'name': 'awaiting_ack', 'label': 'Acknowledgement', 'completed': False, 'active': True}] %}
+                {% endif %}
+                {% if ticket.status == 'approved' or ticket.status == 'in_progress' or ticket.status == 'resolved' or ticket.status == 'closed' %}
+                {% set stages = stages + [
+                    {'name': 'awaiting_approval', 'label': 'Managerial Review', 'completed': ticket.status == 'approved' or ticket.status in ['in_progress', 'resolved', 'closed']},
+                    {'name': 'approved', 'label': 'Approval', 'completed': ticket.status == 'approved' or ticket.status in ['in_progress', 'resolved', 'closed']},
+                    {'name': 'rejected', 'label': 'Rejected', 'active': ticket.status == 'rejected'},
+                    {'name': 'in_progress', 'label': 'Work in Progress', 'completed': ticket.status in ['in_progress', 'resolved', 'closed']}
+                ] %}
+                {% else %}
+                {% set stages = stages + [
+                    {'name': 'awaiting_approval', 'label': 'Awaiting Approval', 'completed': False, 'active': True}
+                ] %}
+                {% endif %}
+                {% if ticket.status == 'in_progress' %}
+                {% set stages = stages + [
+                    {'name': 'resolved', 'label': 'Resolved', 'completed': True},
+                    {'name': 'closed', 'label': 'Closed', 'completed': False}
+                ] %}
+                {% elif ticket.status == 'resolved' %}
+                {% set stages = stages + [
+                    {'name': 'resolved', 'label': 'Resolved', 'completed': True},
+                    {'name': 'closed', 'label': 'Closed', 'completed': True}
+                ] %}
+                {% endif %}
+                {% for stage in stages %}
+                <span class="badge badge-{{ 'pending' if not stage.completed else 'approved' if stage.completed else '' }}">{{ stage.label }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title">Activity History</div>
+            <div id="activityList">
+                {% if ticket.history and ticket.history|length > 0 %}
+                {% for event in ticket.history %}
+                <div class="timeline-item">
+                    <div class="timeline-step completed">
+                        {% set action_map = {'approved': 'Approved', 'rejected': 'Rejected', 'comment': 'Comment', 'status_change': 'Status Change', 'assigned': 'Assigned'} %}
+                        {{ action_map.get(event.action, event.action)|replace('_', ' ')|title }}
+                    </div>
+                    <div class="timeline-content">
+                        <div class="timeline-action">
+                            {% if event.action == 'approved' %}Request approved{% elif event.action == 'rejected' %}Request rejected{% elif event.action == 'comment' %}{{ event.text }}{% elif event.action == 'status_change' %}Status changed from {{ event.from }} to {{ event.to }}{% elif event.action == 'assigned' %}Assigned to {{ event.details }}{% else %}{{ event.action }}{% endif %}
+                            {% if event.reason %} - Reason: {{ event.reason }}{% endif %}
+                        </div>
+                        <div class="timeline-time">{{ event.at[:19] if event.at else 'N/A' }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div style="text-align: center; color: #64748b; padding: 1rem;">No activity recorded yet.</div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% set is_approver = session_user_id in (ticket.approvers or []) %}
+        {% set is_requester = session_user_id == ticket.requester_id %}
+        {% set is_admin = session_user_role in ['Administrator', 'Director', 'Department Head'] %}
+
+        {% if (is_approver and ticket.status == 'open') or (is_admin and ticket.status == 'open') %}
+        <div class="card approval-panel">
+            <div class="card-title">Approval Actions</div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                <button class="btn btn-success" onclick="openApprovalModal('approve')">Approve</button>
+                <button class="btn btn-danger" onclick="openApprovalModal('reject')">Reject</button>
+                <button class="btn" onclick="openApprovalModal('request_info')">Request Additional Info</button>
+                <button class="btn" onclick="openCommentModal()">Add Comment</button>
+            </div>
+        </div>
+        {% elif is_requester and not (ticket.status in ['approved', 'rejected', 'resolved', 'closed']) %}
+        <div class="card approval-panel">
+            <div class="card-title">Your Actions</div>
+            <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button class="btn" onclick="openCommentModal()">Add Comment</button>
+            </div>
+        </div>
+        {% endif %}
+    </main>
+
+    <!-- Approval Modal -->
+    <div id="approvalModal" class="modal-overlay">
+        <div class="modal">
+            <h3 class="modal-title" id="modalTitle">Approval Action</h3>
+            <div id="modalContent"></div>
+            <div style="text-align: right; margin-top: 1rem;">
+                <button class="close-btn" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const currentTicket = {{ ticket|tojson }};
+        const employees = {{ employees|tojson }};
+
+        function getEmployeeName(employeeId) {
+            const emp = employees[employeeId];
+            return emp ? emp.name : employeeId;
+        }
+
+        function openApprovalModal(action) {
+            const modal = document.getElementById('approvalModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+
+            title.textContent = action === 'approve' ? 'Approve Request' : action === 'reject' ? 'Reject Request' : 'Request Additional Information';
+
+            let formHtml = '';
+            if (action === 'reject' || action === 'request_info') {
+                const label = action === 'reject' ? 'Rejection Reason (required)' : 'Reason (required)';
+                formHtml = `
+                    <div class="form-group">
+                        <label class="form-label">${label}</label>
+                        <textarea id="actionReason" class="form-textarea" placeholder="Please provide details..."></textarea>
+                    </div>
+                `;
+            }
+            if (action !== 'reject' && action !== 'request_info') {
+                if (action === 'approve') {
+                    formHtml = `
+                        <div class="form-group">
+                            <label class="form-label">Comment (optional)</label>
+                            <textarea id="actionComment" class="form-textarea" placeholder="Add a comment..."></textarea>
+                        </div>
+                    `;
+                }
+            }
+
+            content.innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 0.85rem; color: #64748b;">Ticket: <strong>${currentTicket.id}</strong></div>
+                    <div style="font-size: 0.9rem; color: #183344; margin-top: 0.5rem;">${currentTicket.title}</div>
+                </div>
+                ${formHtml}
+                <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                    <button class="btn" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-${action === 'reject' ? 'danger' : 'success'}" onclick="performAction('${action}')">
+                        ${action === 'approve' ? 'Approve' : action === 'reject' ? 'Reject' : 'Submit'}
+                    </button>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        function openCommentModal() {
+            const modal = document.getElementById('approvalModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+
+            title.textContent = 'Add Comment';
+
+            content.innerHTML = `
+                <div class="form-group">
+                    <label class="form-label">Comment</label>
+                    <textarea id="commentText" class="form-textarea" placeholder="Add your comment..."></textarea>
+                </div>
+                <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                    <button class="btn" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-success" onclick="addComment()">Add Comment</button>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        async function performAction(action) {
+            const reasonInput = document.getElementById('actionReason');
+            const reason = reasonInput ? reasonInput.value.trim() : '';
+            const commentInput = document.getElementById('actionComment');
+            const comment = commentInput ? commentInput.value.trim() : '';
+
+            if ((action === 'reject' || action === 'request_info') && !reason) {
+                alert('Please provide a reason.');
+                return;
+            }
+
+            const body = { action: action, text: comment, reason: reason };
+            try {
+                const res = await fetch(`/api/tickets/${currentTicket.id}/action`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.error || 'Action failed');
+                }
+                closeModal();
+                // Update the page with new data
+                window.location.reload();
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        async function addComment() {
+            const commentInput = document.getElementById('commentText');
+            const comment = commentInput.value.trim();
+
+            if (!comment) {
+                alert('Please enter a comment.');
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/tickets/${currentTicket.id}/action`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'comment', text: comment })
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.error || 'Failed to add comment');
+                }
+                closeModal();
+                window.location.reload();
+            } catch (e) {
+                alert('Error: ' + e.message);
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('approvalModal');
+            modal.style.display = 'none';
+            const ta = document.getElementById('actionReason');
+            if (ta) ta.value = '';
+            const tc = document.getElementById('actionComment');
+            if (tc) tc.value = '';
+        }
+    </script>
+</body>
+</html>

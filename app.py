@@ -13,7 +13,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from loaders import DataLoader
 from router import RequestRouter
 from delay_predictor import DelayPredictor
-from policy_bot import PolicyBot
 from tickets import TicketSystem
 
 app = Flask(__name__)
@@ -24,7 +23,6 @@ mock_path = os.path.join(os.path.dirname(__file__), '..', 'ps2_mock_company')
 dl = DataLoader(base_path=mock_path)
 router = RequestRouter()
 predictor = DelayPredictor()
-policy_bot = PolicyBot()
 ticket_sys = TicketSystem(data_dir=os.path.join(os.path.dirname(__file__), 'data'))
 
 # Load users from users.json which includes passwords
@@ -324,14 +322,12 @@ def analyze():
     mock_req = {'id': 'TMP', 'from_id': requester_id, 'body': text, 'subject': text[:30]}
     routed = router.route(mock_req)
     predicted_hours = predictor.predict_completion(mock_req)
-    policy_res = policy_bot.answer_question(mock_req)
 
     return jsonify({
         'amount': routed.get('amount'),
         'urgency': routed.get('urgency'),
         'approval_chain': routed.get('approval_chain', []),
         'predicted_hours': round(predicted_hours, 1),
-        'policy_match': policy_res.get('policy'),
         'flag': routed.get('flag')
     })
 
@@ -349,9 +345,8 @@ def create_ticket():
 
 @app.route('/api/tickets/<ticket_id>/action', methods=['POST'])
 @login_required
-def ticket_action():
+def ticket_action(ticket_id):
     data = request.json or {}
-    ticket_id = request.view_args['ticket_id']
     user_id = session['user_id']
     action = data.get('action', 'approve')
     text = data.get('text', '')
@@ -406,14 +401,6 @@ def ticket_action():
 
     return jsonify(ticket_sys.tickets['tickets'][ticket_id])
 
-@app.route('/api/policy/ask', methods=['POST'])
-def ask_policy():
-    data = request.json or {}
-    question = data.get('question', '')
-    mock_req = {'subject': question, 'body': question}
-    res = policy_bot.answer_question(mock_req)
-    return jsonify(res)
-
 @app.route('/requests/<ticket_id>', methods=['GET'])
 @login_required
 def request_detail(ticket_id):
@@ -421,7 +408,7 @@ def request_detail(ticket_id):
     user_id = session['user_id']
     ticket = ticket_sys.tickets['tickets'].get(ticket_id)
     if not ticket:
-        return render_template('index.html', error='Ticket not found')
+        return render_template('404.html'), 404
 
     # Check authorization - user must have access to this ticket
     is_requester = user_id == ticket.get('requester_id')
@@ -432,10 +419,9 @@ def request_detail(ticket_id):
     is_access = is_requester or is_approver or is_assignee or user_role in ['Department Head', 'Director', 'Administrator']
 
     if not is_access:
-        return render_template('index.html', error='Not authorized to access this ticket')
+        return render_template('403.html'), 403
 
-    # Pass request_id and employees data to frontend to auto-open the ticket detail modal
-    return render_template('index.html', request_id=ticket_id, employees=employees)
+    return render_template('ticket_detail.html', ticket=ticket, employees=ticket_sys.employees, session_user_id=user_id, session_user_role=user_role)
 
 @app.route('/api/bottlenecks', methods=['GET'])
 def get_bottlenecks():

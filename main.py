@@ -4,8 +4,7 @@
 Features:
 1. Request routing (auto-approval chain generation)
 2. Delay prediction (bottleneck identification)
-3. Policy question answering
-4. Dynamic ticket management
+3. Dynamic ticket management
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +12,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from loaders import DataLoader
 from router import RequestRouter
 from delay_predictor import DelayPredictor
-from policy_bot import PolicyBot
 from tickets import TicketAPI
 
 
@@ -62,22 +60,6 @@ def demo_delay_prediction():
         print(f"  {dept}: {delay:.1f} hours")
 
 
-def demo_policy_qa():
-    """Demo: Show policy question answering."""
-    print("\n=== POLICY QA DEMO ===")
-    policy_bot = PolicyBot()
-    dl = DataLoader()
-    requests = dl.load_requests()
-
-    answered = 0
-    for req in requests[:5]:
-        answer = policy_bot.answer_question(req)
-        if answer['policy']:
-            print(f"{req['id']}: {answer['policy']}")
-            answered += 1
-    print(f"Policy questions answered: {answered}/5")
-
-
 def main():
     """Run full demonstration."""
     print("=" * 60)
@@ -94,7 +76,6 @@ def main():
     demo_routing()
     demo_tickets()
     demo_delay_prediction()
-    demo_policy_qa()
 
     print("\n" + "=" * 60)
     print("Demo complete. System operational.")

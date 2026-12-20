@@ -7,7 +7,7 @@
       "title": "Laptop repair request",
       "body": "Need urgent repair for laptop keyboard, around \u20b915,000 for parts and labor",
       "amount": 15000,
-      "status": "open",
+      "status": "approved",
       "assignee_ids": [],
       "approvers": [
         "E05"
@@ -16,8 +16,33 @@
         "E01",
         "E05"
       ],
-      "notifications_sent": [],
-      "history": []
+      "notifications_sent": [
+        {
+          "to": "E01",
+          "message": "Your request 'Laptop repair request' has been approved",
+          "at": "2026-12-20T10:36:05.596719"
+        },
+        {
+          "to": "E01",
+          "message": "Request T0001 approved",
+          "at": "2026-12-20T10:36:05.596745"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-20T10:36:05.596719",
+          "action": "approved",
+          "by": "E05",
+          "to": "approved",
+          "comment": "test"
+        }
+      ],
+      "workflow_stage": "approved",
+      "work_history": [],
+      "current_approver": null,
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "last_activity": "2026-12-20T10:36:05.596719"
     },
     "T0002": {
       "id": "T0002",
@@ -36,7 +61,13 @@
         "E05"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E05",
+      "requester_name": "Neha Kulkarni",
+      "department": "Engineering",
+      "last_activity": "2026-12-20T06:33:11.576666"
     },
     "T0003": {
       "id": "T0003",
@@ -55,7 +86,13 @@
         "E06"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E06",
+      "requester_name": "Imran Shaikh",
+      "department": "Operations",
+      "last_activity": "2026-12-20T06:33:11.576674"
     },
     "T0004": {
       "id": "T0004",
@@ -74,7 +111,13 @@
         "E05"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E05",
+      "requester_name": "Kiran Patil",
+      "department": "Admin",
+      "last_activity": "2026-12-20T06:33:11.576679"
     },
     "T0005": {
       "id": "T0005",
@@ -93,7 +136,13 @@
         "E05"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E05",
+      "requester_name": "Ms Fernandes",
+      "department": "Engineering",
+      "last_activity": "2026-12-20T06:33:11.576684"
     },
     "T0006": {
       "id": "T0006",
@@ -112,7 +161,13 @@
         "E06"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E06",
+      "requester_name": "Suresh Hegde",
+      "department": "Operations",
+      "last_activity": "2026-12-20T06:33:11.576689"
     },
     "T0007": {
       "id": "T0007",
@@ -131,7 +186,13 @@
         "E07"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E07",
+      "requester_name": "Anita Joshi",
+      "department": "Admin",
+      "last_activity": "2026-12-20T06:33:11.576705"
     },
     "T0008": {
       "id": "T0008",
@@ -150,7 +211,13 @@
         "E08"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E08",
+      "requester_name": "Priya Nair",
+      "department": "IT",
+      "last_activity": "2026-12-20T06:33:11.576710"
     },
     "T0009": {
       "id": "T0009",
@@ -169,7 +236,13 @@
         "E09"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E09",
+      "requester_name": "Vikram Rao",
+      "department": "IT",
+      "last_activity": "2026-12-20T06:33:11.576715"
     },
     "T0010": {
       "id": "T0010",
@@ -188,7 +261,13 @@
         "E10"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E10",
+      "requester_name": "Mr Shetty",
+      "department": "Finance",
+      "last_activity": "2026-12-20T06:33:11.576720"
     },
     "T0011": {
       "id": "T0011",
@@ -204,7 +283,13 @@
         "E11"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": null,
+      "requester_name": "Lakshmi Iyer",
+      "department": "Finance",
+      "last_activity": "2026-12-20T06:33:11.576726"
     },
     "T0012": {
       "id": "T0012",
@@ -220,7 +305,13 @@
         "E12"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": null,
+      "requester_name": "Arjun Mehta",
+      "department": "Management",
+      "last_activity": "2026-12-20T06:33:11.576732"
     },
     "T0013": {
       "id": "T0013",
@@ -239,7 +330,13 @@
         "E13"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E13",
+      "requester_name": "Divya Bhat",
+      "department": "Procurement",
+      "last_activity": "2026-12-20T06:33:11.576737"
     },
     "T0014": {
       "id": "T0014",
@@ -255,7 +352,13 @@
         "E14"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": null,
+      "requester_name": "Manjunath Gowda",
+      "department": "Procurement",
+      "last_activity": "2026-12-20T06:33:11.576742"
     },
     "T0015": {
       "id": "T0015",
@@ -271,7 +374,13 @@
         "E15"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": null,
+      "requester_name": "Farhan Khan",
+      "department": "HR",
+      "last_activity": "2026-12-20T06:33:11.576747"
     },
     "T0016": {
       "id": "T0016",
@@ -290,7 +399,13 @@
         "E05"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E05",
+      "requester_name": "Shweta Pawar",
+      "department": "Engineering",
+      "last_activity": "2026-12-20T06:33:11.576752"
     },
     "T0017": {
       "id": "T0017",
@@ -309,7 +424,13 @@
         "E06"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E06",
+      "requester_name": "Rahul Verma",
+      "department": "Operations",
+      "last_activity": "2026-12-20T06:33:11.576756"
     },
     "T0018": {
       "id": "T0018",
@@ -328,7 +449,13 @@
         "E09"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E09",
+      "requester_name": "Zoya Singh",
+      "department": "IT",
+      "last_activity": "2026-12-20T06:33:11.576760"
     },
     "T0019": {
       "id": "T0019",
@@ -347,7 +474,13 @@
         "E05"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E05",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "last_activity": "2026-12-20T06:33:11.576765"
     },
     "T0020": {
       "id": "T0020",
@@ -368,7 +501,13 @@
         "E11"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E05",
+      "requester_name": "Neha Kulkarni",
+      "department": "Engineering",
+      "last_activity": "2026-12-20T06:33:11.576771"
     },
     "T0021": {
       "id": "T0021",
@@ -389,7 +528,13 @@
         "E11"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E06",
+      "requester_name": "Imran Shaikh",
+      "department": "Operations",
+      "last_activity": "2026-12-20T06:33:11.576776"
     },
     "T0022": {
       "id": "T0022",
@@ -410,7 +555,13 @@
         "E11"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E07",
+      "requester_name": "Kiran Patil",
+      "department": "Admin",
+      "last_activity": "2026-12-20T06:33:11.576790"
     },
     "T0023": {
       "id": "T0023",
@@ -431,7 +582,13 @@
         "E11"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E05",
+      "requester_name": "Ms Fernandes",
+      "department": "Engineering",
+      "last_activity": "2026-12-20T06:33:11.576798"
     },
     "T0024": {
       "id": "T0024",
@@ -452,7 +609,13 @@
         "E11"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E06",
+      "requester_name": "Suresh Hegde",
+      "department": "Operations",
+      "last_activity": "2026-12-20T06:33:11.576803"
     },
     "T0025": {
       "id": "T0025",
@@ -473,7 +636,13 @@
         "E11"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E07",
+      "requester_name": "Anita Joshi",
+      "department": "Admin",
+      "last_activity": "2026-12-20T06:33:11.576807"
     },
     "T0026": {
       "id": "T0026",
@@ -496,7 +665,13 @@
         "E12"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E09",
+      "requester_name": "Priya Nair",
+      "department": "IT",
+      "last_activity": "2026-12-20T06:33:11.576812"
     },
     "T0027": {
       "id": "T0027",
@@ -519,7 +694,13 @@
         "E12"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E09",
+      "requester_name": "Vikram Rao",
+      "department": "IT",
+      "last_activity": "2026-12-20T06:33:11.576818"
     },
     "T0028": {
       "id": "T0028",
@@ -538,7 +719,13 @@
         "E12"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E12",
+      "requester_name": "Mr Shetty",
+      "department": "Finance",
+      "last_activity": "2026-12-20T06:33:11.576824"
     },
     "T0029": {
       "id": "T0029",
@@ -557,7 +744,13 @@
         "E12"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E12",
+      "requester_name": "Lakshmi Iyer",
+      "department": "Finance",
+      "last_activity": "2026-12-20T06:33:11.576829"
     },
     "T0030": {
       "id": "T0030",
@@ -576,7 +769,13 @@
         "E05"
       ],
       "notifications_sent": [],
-      "history": []
+      "history": [],
+      "workflow_stage": "submitted",
+      "work_history": [],
+      "current_approver": "E05",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "last_activity": "2026-12-20T06:37:55.238119"
     },
     "T0031": {
       "id": "T0031",
@@ -585,7 +784,7 @@
       "title": "Test ticket from API",
       "body": "This is a test ticket for debugging purposes",
       "amount": null,
-      "status": "open",
+      "status": "approved",
       "assignee_ids": [],
       "approvers": [
         "E05"
@@ -594,8 +793,32 @@
         "E05",
         "E01"
       ],
-      "notifications_sent": [],
-      "history": []
+      "notifications_sent": [
+        {
+          "to": "E01",
+          "message": "Your request 'Test ticket from API' has been approved",
+          "at": "2026-12-20T10:46:28.411087"
+        },
+        {
+          "to": "E01",
+          "message": "Request T0031 approved",
+          "at": "2026-12-20T10:46:28.411366"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-20T10:46:28.411087",
+          "action": "approved",
+          "by": "E12",
+          "to": "approved"
+        }
+      ],
+      "workflow_stage": "approved",
+      "work_history": [],
+      "current_approver": null,
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "last_activity": "2026-12-20T10:46:28.411087"
     }
   },
   "next_id": 32

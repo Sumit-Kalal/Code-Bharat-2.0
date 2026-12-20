@@ -7,7 +7,7 @@ Lightweight offline AI system for corporate communication optimization.
 - loaders.py: Data loading
 - router.py: Request routing & classification
 - delay_predictor.py: Bottleneck prediction
-- policy_bot.py: Policy Q&A
+- tickets.py: Ticket management
 
 ## Run
 python main.py
