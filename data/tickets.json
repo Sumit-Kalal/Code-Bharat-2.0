@@ -42,7 +42,11 @@
       "current_approver": null,
       "requester_name": "Rohan Desai",
       "department": "Engineering",
-      "last_activity": "2026-12-20T10:36:05.596719"
+      "last_activity": "2026-12-20T10:36:05.596719",
+      "assigned_by_id": null,
+      "department_id": "Engineering",
+      "current_approver_id": "E05",
+      "assigned_at": "2026-12-20T06:33:11.576625"
     },
     "T0002": {
       "id": "T0002",
@@ -51,7 +55,7 @@
       "title": "Office stationery",
       "body": "Request for pens, notebooks, and staplers - total around \u20b93,500",
       "amount": 3500,
-      "status": "open",
+      "status": "approved",
       "assignee_ids": [],
       "approvers": [
         "E05"
@@ -60,14 +64,32 @@
         "E02",
         "E05"
       ],
-      "notifications_sent": [],
-      "history": [],
-      "workflow_stage": "submitted",
+      "notifications_sent": [
+        {
+          "to": "E02",
+          "message": "Request T0002: Fully approved",
+          "at": "2026-12-20T12:26:09.815496"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-20T12:26:09.815487",
+          "action": "approved",
+          "by": "E05",
+          "to": "approved",
+          "details": "Fully approved"
+        }
+      ],
+      "workflow_stage": "approved",
       "work_history": [],
       "current_approver": "E05",
       "requester_name": "Neha Kulkarni",
       "department": "Engineering",
-      "last_activity": "2026-12-20T06:33:11.576666"
+      "last_activity": "2026-12-20T12:26:09.815487",
+      "assigned_by_id": null,
+      "department_id": "Engineering",
+      "current_approver_id": null,
+      "assigned_at": "2026-12-20T06:33:11.576666"
     },
     "T0003": {
       "id": "T0003",
@@ -76,7 +98,7 @@
       "title": "Team lunch budget",
       "body": "Planning team lunch for E16 team - need budget approval \u20b918,000",
       "amount": 18000,
-      "status": "open",
+      "status": "approved",
       "assignee_ids": [],
       "approvers": [
         "E06"
@@ -85,14 +107,32 @@
         "E03",
         "E06"
       ],
-      "notifications_sent": [],
-      "history": [],
-      "workflow_stage": "submitted",
+      "notifications_sent": [
+        {
+          "to": "E03",
+          "message": "Request T0003: Fully approved",
+          "at": "2026-12-20T12:26:26.446106"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-20T12:26:26.446096",
+          "action": "approved",
+          "by": "E06",
+          "to": "approved",
+          "details": "Fully approved"
+        }
+      ],
+      "workflow_stage": "approved",
       "work_history": [],
       "current_approver": "E06",
       "requester_name": "Imran Shaikh",
       "department": "Operations",
-      "last_activity": "2026-12-20T06:33:11.576674"
+      "last_activity": "2026-12-20T12:26:26.446096",
+      "assigned_by_id": null,
+      "department_id": "Operations",
+      "current_approver_id": null,
+      "assigned_at": "2026-12-20T06:33:11.576674"
     },
     "T0004": {
       "id": "T0004",
@@ -117,7 +157,11 @@
       "current_approver": "E05",
       "requester_name": "Kiran Patil",
       "department": "Admin",
-      "last_activity": "2026-12-20T06:33:11.576679"
+      "last_activity": "2026-12-20T06:33:11.576679",
+      "assigned_by_id": null,
+      "department_id": "Admin",
+      "current_approver_id": "E05",
+      "assigned_at": "2026-12-20T06:33:11.576679"
     },
     "T0005": {
       "id": "T0005",
@@ -142,7 +186,11 @@
       "current_approver": "E05",
       "requester_name": "Ms Fernandes",
       "department": "Engineering",
-      "last_activity": "2026-12-20T06:33:11.576684"
+      "last_activity": "2026-12-20T06:33:11.576684",
+      "assigned_by_id": null,
+      "department_id": "Engineering",
+      "current_approver_id": "E05",
+      "assigned_at": "2026-12-20T06:33:11.576684"
     },
     "T0006": {
       "id": "T0006",
@@ -167,7 +215,11 @@
       "current_approver": "E06",
       "requester_name": "Suresh Hegde",
       "department": "Operations",
-      "last_activity": "2026-12-20T06:33:11.576689"
+      "last_activity": "2026-12-20T06:33:11.576689",
+      "assigned_by_id": null,
+      "department_id": "Operations",
+      "current_approver_id": "E06",
+      "assigned_at": "2026-12-20T06:33:11.576689"
     },
     "T0007": {
       "id": "T0007",
@@ -192,7 +244,11 @@
       "current_approver": "E07",
       "requester_name": "Anita Joshi",
       "department": "Admin",
-      "last_activity": "2026-12-20T06:33:11.576705"
+      "last_activity": "2026-12-20T06:33:11.576705",
+      "assigned_by_id": null,
+      "department_id": "Admin",
+      "current_approver_id": "E07",
+      "assigned_at": "2026-12-20T06:33:11.576705"
     },
     "T0008": {
       "id": "T0008",
@@ -217,7 +273,11 @@
       "current_approver": "E08",
       "requester_name": "Priya Nair",
       "department": "IT",
-      "last_activity": "2026-12-20T06:33:11.576710"
+      "last_activity": "2026-12-20T06:33:11.576710",
+      "assigned_by_id": null,
+      "department_id": "IT",
+      "current_approver_id": "E08",
+      "assigned_at": "2026-12-20T06:33:11.576710"
     },
     "T0009": {
       "id": "T0009",
@@ -242,7 +302,11 @@
       "current_approver": "E09",
       "requester_name": "Vikram Rao",
       "department": "IT",
-      "last_activity": "2026-12-20T06:33:11.576715"
+      "last_activity": "2026-12-20T06:33:11.576715",
+      "assigned_by_id": null,
+      "department_id": "IT",
+      "current_approver_id": "E09",
+      "assigned_at": "2026-12-20T06:33:11.576715"
     },
     "T0010": {
       "id": "T0010",
@@ -267,7 +331,11 @@
       "current_approver": "E10",
       "requester_name": "Mr Shetty",
       "department": "Finance",
-      "last_activity": "2026-12-20T06:33:11.576720"
+      "last_activity": "2026-12-20T06:33:11.576720",
+      "assigned_by_id": null,
+      "department_id": "Finance",
+      "current_approver_id": "E10",
+      "assigned_at": "2026-12-20T06:33:11.576720"
     },
     "T0011": {
       "id": "T0011",
@@ -289,7 +357,12 @@
       "current_approver": null,
       "requester_name": "Lakshmi Iyer",
       "department": "Finance",
-      "last_activity": "2026-12-20T06:33:11.576726"
+      "last_activity": "2026-12-20T06:33:11.576726",
+      "assigned_by_id": null,
+      "department_id": "Finance",
+      "current_approver_id": null,
+      "_needs_routing": true,
+      "assigned_at": "2026-12-20T06:33:11.576726"
     },
     "T0012": {
       "id": "T0012",
@@ -311,7 +384,12 @@
       "current_approver": null,
       "requester_name": "Arjun Mehta",
       "department": "Management",
-      "last_activity": "2026-12-20T06:33:11.576732"
+      "last_activity": "2026-12-20T06:33:11.576732",
+      "assigned_by_id": null,
+      "department_id": "Management",
+      "current_approver_id": null,
+      "_needs_routing": true,
+      "assigned_at": "2026-12-20T06:33:11.576732"
     },
     "T0013": {
       "id": "T0013",
@@ -336,7 +414,11 @@
       "current_approver": "E13",
       "requester_name": "Divya Bhat",
       "department": "Procurement",
-      "last_activity": "2026-12-20T06:33:11.576737"
+      "last_activity": "2026-12-20T06:33:11.576737",
+      "assigned_by_id": null,
+      "department_id": "Procurement",
+      "current_approver_id": "E13",
+      "assigned_at": "2026-12-20T06:33:11.576737"
     },
     "T0014": {
       "id": "T0014",
@@ -358,7 +440,12 @@
       "current_approver": null,
       "requester_name": "Manjunath Gowda",
       "department": "Procurement",
-      "last_activity": "2026-12-20T06:33:11.576742"
+      "last_activity": "2026-12-20T06:33:11.576742",
+      "assigned_by_id": null,
+      "department_id": "Procurement",
+      "current_approver_id": null,
+      "_needs_routing": true,
+      "assigned_at": "2026-12-20T06:33:11.576742"
     },
     "T0015": {
       "id": "T0015",
@@ -380,7 +467,12 @@
       "current_approver": null,
       "requester_name": "Farhan Khan",
       "department": "HR",
-      "last_activity": "2026-12-20T06:33:11.576747"
+      "last_activity": "2026-12-20T06:33:11.576747",
+      "assigned_by_id": null,
+      "department_id": "HR",
+      "current_approver_id": null,
+      "_needs_routing": true,
+      "assigned_at": "2026-12-20T06:33:11.576747"
     },
     "T0016": {
       "id": "T0016",
@@ -405,7 +497,11 @@
       "current_approver": "E05",
       "requester_name": "Shweta Pawar",
       "department": "Engineering",
-      "last_activity": "2026-12-20T06:33:11.576752"
+      "last_activity": "2026-12-20T06:33:11.576752",
+      "assigned_by_id": null,
+      "department_id": "Engineering",
+      "current_approver_id": "E05",
+      "assigned_at": "2026-12-20T06:33:11.576752"
     },
     "T0017": {
       "id": "T0017",
@@ -430,7 +526,11 @@
       "current_approver": "E06",
       "requester_name": "Rahul Verma",
       "department": "Operations",
-      "last_activity": "2026-12-20T06:33:11.576756"
+      "last_activity": "2026-12-20T06:33:11.576756",
+      "assigned_by_id": null,
+      "department_id": "Operations",
+      "current_approver_id": "E06",
+      "assigned_at": "2026-12-20T06:33:11.576756"
     },
     "T0018": {
       "id": "T0018",
@@ -455,7 +555,11 @@
       "current_approver": "E09",
       "requester_name": "Zoya Singh",
       "department": "IT",
-      "last_activity": "2026-12-20T06:33:11.576760"
+      "last_activity": "2026-12-20T06:33:11.576760",
+      "assigned_by_id": null,
+      "department_id": "IT",
+      "current_approver_id": "E09",
+      "assigned_at": "2026-12-20T06:33:11.576760"
     },
     "T0019": {
       "id": "T0019",
@@ -480,7 +584,11 @@
       "current_approver": "E05",
       "requester_name": "Rohan Desai",
       "department": "Engineering",
-      "last_activity": "2026-12-20T06:33:11.576765"
+      "last_activity": "2026-12-20T06:33:11.576765",
+      "assigned_by_id": null,
+      "department_id": "Engineering",
+      "current_approver_id": "E05",
+      "assigned_at": "2026-12-20T06:33:11.576765"
     },
     "T0020": {
       "id": "T0020",
@@ -507,7 +615,11 @@
       "current_approver": "E05",
       "requester_name": "Neha Kulkarni",
       "department": "Engineering",
-      "last_activity": "2026-12-20T06:33:11.576771"
+      "last_activity": "2026-12-20T06:33:11.576771",
+      "assigned_by_id": null,
+      "department_id": "Engineering",
+      "current_approver_id": "E05",
+      "assigned_at": "2026-12-20T06:33:11.576771"
     },
     "T0021": {
       "id": "T0021",
@@ -534,7 +646,11 @@
       "current_approver": "E06",
       "requester_name": "Imran Shaikh",
       "department": "Operations",
-      "last_activity": "2026-12-20T06:33:11.576776"
+      "last_activity": "2026-12-20T06:33:11.576776",
+      "assigned_by_id": null,
+      "department_id": "Operations",
+      "current_approver_id": "E06",
+      "assigned_at": "2026-12-20T06:33:11.576776"
     },
     "T0022": {
       "id": "T0022",
@@ -561,7 +677,11 @@
       "current_approver": "E07",
       "requester_name": "Kiran Patil",
       "department": "Admin",
-      "last_activity": "2026-12-20T06:33:11.576790"
+      "last_activity": "2026-12-20T06:33:11.576790",
+      "assigned_by_id": null,
+      "department_id": "Admin",
+      "current_approver_id": "E07",
+      "assigned_at": "2026-12-20T06:33:11.576790"
     },
     "T0023": {
       "id": "T0023",
@@ -588,7 +708,11 @@
       "current_approver": "E05",
       "requester_name": "Ms Fernandes",
       "department": "Engineering",
-      "last_activity": "2026-12-20T06:33:11.576798"
+      "last_activity": "2026-12-20T06:33:11.576798",
+      "assigned_by_id": null,
+      "department_id": "Engineering",
+      "current_approver_id": "E05",
+      "assigned_at": "2026-12-20T06:33:11.576798"
     },
     "T0024": {
       "id": "T0024",
@@ -615,7 +739,11 @@
       "current_approver": "E06",
       "requester_name": "Suresh Hegde",
       "department": "Operations",
-      "last_activity": "2026-12-20T06:33:11.576803"
+      "last_activity": "2026-12-20T06:33:11.576803",
+      "assigned_by_id": null,
+      "department_id": "Operations",
+      "current_approver_id": "E06",
+      "assigned_at": "2026-12-20T06:33:11.576803"
     },
     "T0025": {
       "id": "T0025",
@@ -642,7 +770,11 @@
       "current_approver": "E07",
       "requester_name": "Anita Joshi",
       "department": "Admin",
-      "last_activity": "2026-12-20T06:33:11.576807"
+      "last_activity": "2026-12-20T06:33:11.576807",
+      "assigned_by_id": null,
+      "department_id": "Admin",
+      "current_approver_id": "E07",
+      "assigned_at": "2026-12-20T06:33:11.576807"
     },
     "T0026": {
       "id": "T0026",
@@ -671,7 +803,11 @@
       "current_approver": "E09",
       "requester_name": "Priya Nair",
       "department": "IT",
-      "last_activity": "2026-12-20T06:33:11.576812"
+      "last_activity": "2026-12-20T06:33:11.576812",
+      "assigned_by_id": null,
+      "department_id": "IT",
+      "current_approver_id": "E09",
+      "assigned_at": "2026-12-20T06:33:11.576812"
     },
     "T0027": {
       "id": "T0027",
@@ -700,7 +836,11 @@
       "current_approver": "E09",
       "requester_name": "Vikram Rao",
       "department": "IT",
-      "last_activity": "2026-12-20T06:33:11.576818"
+      "last_activity": "2026-12-20T06:33:11.576818",
+      "assigned_by_id": null,
+      "department_id": "IT",
+      "current_approver_id": "E09",
+      "assigned_at": "2026-12-20T06:33:11.576818"
     },
     "T0028": {
       "id": "T0028",
@@ -725,7 +865,11 @@
       "current_approver": "E12",
       "requester_name": "Mr Shetty",
       "department": "Finance",
-      "last_activity": "2026-12-20T06:33:11.576824"
+      "last_activity": "2026-12-20T06:33:11.576824",
+      "assigned_by_id": null,
+      "department_id": "Finance",
+      "current_approver_id": "E12",
+      "assigned_at": "2026-12-20T06:33:11.576824"
     },
     "T0029": {
       "id": "T0029",
@@ -750,7 +894,11 @@
       "current_approver": "E12",
       "requester_name": "Lakshmi Iyer",
       "department": "Finance",
-      "last_activity": "2026-12-20T06:33:11.576829"
+      "last_activity": "2026-12-20T06:33:11.576829",
+      "assigned_by_id": null,
+      "department_id": "Finance",
+      "current_approver_id": "E12",
+      "assigned_at": "2026-12-20T06:33:11.576829"
     },
     "T0030": {
       "id": "T0030",
@@ -775,7 +923,11 @@
       "current_approver": "E05",
       "requester_name": "Rohan Desai",
       "department": "Engineering",
-      "last_activity": "2026-12-20T06:37:55.238119"
+      "last_activity": "2026-12-20T06:37:55.238119",
+      "assigned_by_id": null,
+      "department_id": "Engineering",
+      "current_approver_id": "E05",
+      "assigned_at": "2026-12-20T06:37:55.238119"
     },
     "T0031": {
       "id": "T0031",
@@ -818,8 +970,474 @@
       "current_approver": null,
       "requester_name": "Rohan Desai",
       "department": "Engineering",
-      "last_activity": "2026-12-20T10:46:28.411087"
+      "last_activity": "2026-12-20T10:46:28.411087",
+      "assigned_by_id": null,
+      "department_id": "Engineering",
+      "current_approver_id": "E05",
+      "assigned_at": "2026-12-20T07:14:05.077588"
+    },
+    "T0032": {
+      "id": "T0032",
+      "created_at": "2026-12-20T12:26:09.812140",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Test Request",
+      "body": "Need new office supplies",
+      "amount": null,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:26:09.812140",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T12:26:09.812140",
+      "current_approver_id": "E05"
+    },
+    "T0033": {
+      "id": "T0033",
+      "created_at": "2026-12-20T12:26:26.441942",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Test Request",
+      "body": "Need new office supplies",
+      "amount": null,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:26:26.441942",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T12:26:26.441942",
+      "current_approver_id": "E05"
+    },
+    "T0034": {
+      "id": "T0034",
+      "created_at": "2026-12-20T12:27:49.076321",
+      "requester_id": "E05",
+      "requester_name": "Ms Fernandes",
+      "department": "Engineering",
+      "title": "Test",
+      "body": "Need new monitor",
+      "amount": null,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [],
+      "current_approver": null,
+      "recipients": [
+        "E05"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:27:49.076321",
+          "stage": "submitted",
+          "by": "E05",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T12:27:49.076321",
+      "current_approver_id": null
+    },
+    "T0035": {
+      "id": "T0035",
+      "created_at": "2026-12-20T12:28:04.619070",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Major Infrastructure Project",
+      "body": "Build new data center facility - 1,500,000 INR budget for construction and equipment",
+      "amount": 1500000,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E05",
+        "E11",
+        "E12"
+      ],
+      "current_approver": "E05",
+      "recipients": [
+        "E05",
+        "E11",
+        "E12",
+        "E01"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:28:04.619070",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T12:28:04.619070",
+      "current_approver_id": "E05"
+    },
+    "T0036": {
+      "id": "T0036",
+      "created_at": "2026-12-20T12:28:04.623574",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Budget Request",
+      "body": "Q4 budget planning - 75,000 INR for marketing initiatives",
+      "amount": 75000,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "recipients": [
+        "E05",
+        "E01"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:28:04.623574",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T12:28:04.623574",
+      "current_approver_id": "E05"
+    },
+    "T0037": {
+      "id": "T0037",
+      "created_at": "2026-12-20T12:28:34.988642",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Test Approval",
+      "body": "Need new office chair - 75,000 INR",
+      "amount": 75000,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:28:34.988642",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T12:28:34.988642",
+      "current_approver_id": "E05"
+    },
+    "T0038": {
+      "id": "T0038",
+      "created_at": "2026-12-20T12:29:31.145310",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Test Approval",
+      "body": "Need new office chair - 75,000 INR",
+      "amount": 75000,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:29:31.145310",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T12:29:31.145310",
+      "current_approver_id": "E05"
+    },
+    "T0039": {
+      "id": "T0039",
+      "created_at": "2026-12-20T12:29:47.965343",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Test Approval",
+      "body": "Need new office chair - 75,000 INR",
+      "amount": 75000,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:29:47.965343",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T12:29:47.965343",
+      "current_approver_id": "E05"
+    },
+    "T0040": {
+      "id": "T0040",
+      "created_at": "2026-12-20T12:30:15.972670",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Test Approval",
+      "body": "Need new office chair - 75,000 INR",
+      "amount": 75000,
+      "status": "approved",
+      "workflow_stage": "approved",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "current_approver_id": null,
+      "recipients": [
+        "E05",
+        "E01"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:30:15.972670",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-20T12:30:15.977192",
+          "action": "approved",
+          "by": "E05",
+          "to": "approved",
+          "details": "Fully approved"
+        }
+      ],
+      "notifications_sent": [
+        {
+          "to": "E01",
+          "message": "Request T0040: Fully approved",
+          "at": "2026-12-20T12:30:15.977201"
+        }
+      ],
+      "last_activity": "2026-12-20T12:30:15.977192"
+    },
+    "T0041": {
+      "id": "T0041",
+      "created_at": "2026-12-20T12:31:59.531089",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Test",
+      "body": "Test body",
+      "amount": null,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "current_approver_id": "E05",
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:31:59.531089",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T12:31:59.531089"
+    },
+    "T0042": {
+      "id": "T0042",
+      "created_at": "2026-12-20T12:31:59.534973",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "Approval Test",
+      "body": "Need new desk",
+      "amount": null,
+      "status": "approved",
+      "workflow_stage": "approved",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "current_approver_id": null,
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T12:31:59.534973",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-20T12:31:59.540773",
+          "action": "approved",
+          "by": "E05",
+          "to": "approved",
+          "details": "Fully approved"
+        }
+      ],
+      "notifications_sent": [
+        {
+          "to": "E01",
+          "message": "Request T0042: Fully approved",
+          "at": "2026-12-20T12:31:59.540783"
+        }
+      ],
+      "last_activity": "2026-12-20T12:31:59.540773"
+    },
+    "T0043": {
+      "id": "T0043",
+      "created_at": "2026-12-20T13:02:45.264029",
+      "requester_id": "E01",
+      "requester_name": "Rohan Desai",
+      "department": "Engineering",
+      "title": "New laptop needed",
+      "body": "My laptop keeps crashing, need new one around 70,000",
+      "amount": 70000,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "current_approver": "E05",
+      "current_approver_id": "E05",
+      "assigned_by_id": null,
+      "recipients": [
+        "E05",
+        "E01"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T13:02:45.264029",
+          "stage": "submitted",
+          "by": "E01",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T13:02:45.264029"
+    },
+    "T0044": {
+      "id": "T0044",
+      "created_at": "2026-12-20T13:02:45.266598",
+      "requester_id": "E03",
+      "requester_name": "Imran Shaikh",
+      "department": "Operations",
+      "title": "Office chairs",
+      "body": "Need 50 chairs before 15th, quoted 1,80,000",
+      "amount": 180000,
+      "status": "open",
+      "workflow_stage": "submitted",
+      "assignee_ids": [],
+      "approvers": [
+        "E06",
+        "E11"
+      ],
+      "current_approver": "E06",
+      "current_approver_id": "E06",
+      "assigned_by_id": null,
+      "recipients": [
+        "E03",
+        "E11",
+        "E06"
+      ],
+      "work_history": [
+        {
+          "at": "2026-12-20T13:02:45.266598",
+          "stage": "submitted",
+          "by": "E03",
+          "details": "Request submitted"
+        }
+      ],
+      "history": [],
+      "notifications_sent": [],
+      "last_activity": "2026-12-20T13:02:45.266598"
     }
   },
-  "next_id": 32
+  "next_id": 45
 }

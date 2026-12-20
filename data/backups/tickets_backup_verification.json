@@ -1,0 +1,1091 @@
+{
+  "tickets": {
+    "tickets": {
+      "T0001": {
+        "id": "T0001",
+        "created_at": "2026-12-20T06:33:11.576625",
+        "requester_id": "E01",
+        "title": "Laptop repair request",
+        "body": "Need urgent repair for laptop keyboard, around \u20b915,000 for parts and labor",
+        "amount": 15000,
+        "status": "approved",
+        "assignee_ids": [
+          "E05"
+        ],
+        "approvers": [
+          "E05"
+        ],
+        "recipients": [
+          "E01",
+          "E05"
+        ],
+        "notifications_sent": [
+          {
+            "to": "E01",
+            "message": "Your request 'Laptop repair request' has been approved",
+            "at": "2026-12-20T10:36:05.596719"
+          },
+          {
+            "to": "E01",
+            "message": "Request T0001 approved",
+            "at": "2026-12-20T10:36:05.596745"
+          }
+        ],
+        "history": [
+          {
+            "at": "2026-12-20T10:36:05.596719",
+            "action": "approved",
+            "by": "E05",
+            "to": "approved",
+            "comment": "test"
+          }
+        ],
+        "workflow_stage": "approved",
+        "work_history": [],
+        "current_approver": "E05",
+        "requester_name": "Rohan Desai",
+        "department": "Engineering",
+        "last_activity": "2026-12-20T10:36:05.596719",
+        "assigned_by_id": "E01",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0002": {
+        "id": "T0002",
+        "created_at": "2026-12-20T06:33:11.576666",
+        "requester_id": "E02",
+        "title": "Office stationery",
+        "body": "Request for pens, notebooks, and staplers - total around \u20b93,500",
+        "amount": 3500,
+        "status": "open",
+        "assignee_ids": [
+          "E05"
+        ],
+        "approvers": [
+          "E05"
+        ],
+        "recipients": [
+          "E02",
+          "E05"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E05",
+        "requester_name": "Neha Kulkarni",
+        "department": "Engineering",
+        "last_activity": "2026-12-20T06:33:11.576666",
+        "assigned_by_id": "E02",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0003": {
+        "id": "T0003",
+        "created_at": "2026-12-20T06:33:11.576674",
+        "requester_id": "E03",
+        "title": "Team lunch budget",
+        "body": "Planning team lunch for E16 team - need budget approval \u20b918,000",
+        "amount": 18000,
+        "status": "open",
+        "assignee_ids": [
+          "E06"
+        ],
+        "approvers": [
+          "E06"
+        ],
+        "recipients": [
+          "E03",
+          "E06"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E06",
+        "requester_name": "Imran Shaikh",
+        "department": "Operations",
+        "last_activity": "2026-12-20T06:33:11.576674",
+        "assigned_by_id": "E03",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0004": {
+        "id": "T0004",
+        "created_at": "2026-12-20T06:33:11.576679",
+        "requester_id": "E04",
+        "title": "Conference room booking",
+        "body": "Book conference room with projector setup for client demo on Friday",
+        "amount": null,
+        "status": "open",
+        "assignee_ids": [],
+        "approvers": [],
+        "recipients": [
+          "E04",
+          "E05"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": null,
+        "requester_name": "Kiran Patil",
+        "department": "Admin",
+        "last_activity": "2026-12-20T06:33:11.576679",
+        "assigned_by_id": "E04",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0005": {
+        "id": "T0005",
+        "created_at": "2026-12-20T06:33:11.576684",
+        "requester_id": "E05",
+        "title": "IT helpdesk support",
+        "body": "Need setup for new monitor for E18 workstation, around \u20b98,000",
+        "amount": 8000,
+        "status": "open",
+        "assignee_ids": [
+          "E12"
+        ],
+        "approvers": [
+          "E12",
+          "E11"
+        ],
+        "recipients": [
+          "E05",
+          "E05"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Ms Fernandes",
+        "department": "Engineering",
+        "last_activity": "2026-12-20T06:33:11.576684",
+        "assigned_by_id": "E05",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0006": {
+        "id": "T0006",
+        "created_at": "2026-12-20T06:33:11.576689",
+        "requester_id": "E06",
+        "title": "Uniform procurement",
+        "body": "Need safety uniforms for operations team - \u20b912,000 for 20 sets",
+        "amount": 12000,
+        "status": "open",
+        "assignee_ids": [
+          "E06"
+        ],
+        "approvers": [
+          "E12",
+          "E11"
+        ],
+        "recipients": [
+          "E06",
+          "E06"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Suresh Hegde",
+        "department": "Operations",
+        "last_activity": "2026-12-20T06:33:11.576689",
+        "assigned_by_id": "E06",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0007": {
+        "id": "T0007",
+        "created_at": "2026-12-20T06:33:11.576705",
+        "requester_id": "E07",
+        "title": "Parking pass renewal",
+        "body": "Annual parking pass renewal for E04 - \u20b99,500",
+        "amount": 9500,
+        "status": "open",
+        "assignee_ids": [
+          "E07"
+        ],
+        "approvers": [
+          "E12",
+          "E11"
+        ],
+        "recipients": [
+          "E07",
+          "E07"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Anita Joshi",
+        "department": "Admin",
+        "last_activity": "2026-12-20T06:33:11.576705",
+        "assigned_by_id": "E07",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0008": {
+        "id": "T0008",
+        "created_at": "2026-12-20T06:33:11.576710",
+        "requester_id": "E08",
+        "title": "Software license",
+        "body": "Need renewal of Jira license for team - \u20b922,000",
+        "amount": 22000,
+        "status": "open",
+        "assignee_ids": [
+          "E09"
+        ],
+        "approvers": [
+          "E08"
+        ],
+        "recipients": [
+          "E08",
+          "E08"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E08",
+        "requester_name": "Priya Nair",
+        "department": "IT",
+        "last_activity": "2026-12-20T06:33:11.576710",
+        "assigned_by_id": "E08",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0009": {
+        "id": "T0009",
+        "created_at": "2026-12-20T06:33:11.576715",
+        "requester_id": "E09",
+        "title": "Plant purchase",
+        "body": "Office plants for new workspace area - \u20b94,200",
+        "amount": 4200,
+        "status": "open",
+        "assignee_ids": [
+          "E12"
+        ],
+        "approvers": [
+          "E12",
+          "E11"
+        ],
+        "recipients": [
+          "E09",
+          "E09"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Vikram Rao",
+        "department": "IT",
+        "last_activity": "2026-12-20T06:33:11.576715",
+        "assigned_by_id": "E09",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0010": {
+        "id": "T0010",
+        "created_at": "2026-12-20T06:33:11.576720",
+        "requester_id": "E10",
+        "title": "Water cooler service",
+        "body": "Monthly water cooler maintenance service - \u20b96,500",
+        "amount": 6500,
+        "status": "open",
+        "assignee_ids": [
+          "E12"
+        ],
+        "approvers": [
+          "E10"
+        ],
+        "recipients": [
+          "E10",
+          "E10"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E10",
+        "requester_name": "Mr Shetty",
+        "department": "Finance",
+        "last_activity": "2026-12-20T06:33:11.576720",
+        "assigned_by_id": "E10",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0011": {
+        "id": "T0011",
+        "created_at": "2026-12-20T06:33:11.576726",
+        "requester_id": "E11",
+        "title": "Server upgrade",
+        "body": "Need new server RAM and SSD upgrade - quoted \u20b975,000",
+        "amount": 75000,
+        "status": "open",
+        "assignee_ids": [
+          "E11"
+        ],
+        "approvers": [
+          "E12"
+        ],
+        "recipients": [
+          "E11"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Lakshmi Iyer",
+        "department": "Finance",
+        "last_activity": "2026-12-20T06:33:11.576726",
+        "assigned_by_id": "E11",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0012": {
+        "id": "T0012",
+        "created_at": "2026-12-20T06:33:11.576732",
+        "requester_id": "E12",
+        "title": "Conference registration",
+        "body": "Register E01 and E02 for TechConf 2026 - \u20b945,000 total",
+        "amount": 45000,
+        "status": "open",
+        "assignee_ids": [
+          "E12"
+        ],
+        "approvers": [
+          "E11",
+          "E12"
+        ],
+        "recipients": [
+          "E12"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Arjun Mehta",
+        "department": "Management",
+        "last_activity": "2026-12-20T06:33:11.576732",
+        "assigned_by_id": "E12",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0013": {
+        "id": "T0013",
+        "created_at": "2026-12-20T06:33:11.576737",
+        "requester_id": "E13",
+        "title": "Desk furniture",
+        "body": "Ergonomic chairs for new hires - 5 chairs at \u20b918,000 each = \u20b990,000",
+        "amount": 18000,
+        "status": "open",
+        "assignee_ids": [],
+        "approvers": [
+          "E13"
+        ],
+        "recipients": [
+          "E13",
+          "E13"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E13",
+        "requester_name": "Divya Bhat",
+        "department": "Procurement",
+        "last_activity": "2026-12-20T06:33:11.576737",
+        "assigned_by_id": "E13",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0014": {
+        "id": "T0014",
+        "created_at": "2026-12-20T06:33:11.576742",
+        "requester_id": "E14",
+        "title": "Training course",
+        "body": "AWS certification training for E02 - \u20b938,000 course fees",
+        "amount": 38000,
+        "status": "open",
+        "assignee_ids": [
+          "E14"
+        ],
+        "approvers": [
+          "E12",
+          "E11"
+        ],
+        "recipients": [
+          "E14"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Manjunath Gowda",
+        "department": "Procurement",
+        "last_activity": "2026-12-20T06:33:11.576742",
+        "assigned_by_id": "E14",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0015": {
+        "id": "T0015",
+        "created_at": "2026-12-20T06:33:11.576747",
+        "requester_id": "E15",
+        "title": "Security audit",
+        "body": "External security audit for Q4 compliance - \u20b965,000",
+        "amount": 65000,
+        "status": "open",
+        "assignee_ids": [
+          "E15"
+        ],
+        "approvers": [
+          "E12",
+          "E11"
+        ],
+        "recipients": [
+          "E15"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Farhan Khan",
+        "department": "HR",
+        "last_activity": "2026-12-20T06:33:11.576747",
+        "assigned_by_id": "E15",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0016": {
+        "id": "T0016",
+        "created_at": "2026-12-20T06:33:11.576752",
+        "requester_id": "E16",
+        "title": "Catering service",
+        "body": "Client appreciation lunch - \u20b932,000 for 30 people",
+        "amount": 32000,
+        "status": "open",
+        "assignee_ids": [
+          "E05"
+        ],
+        "approvers": [
+          "E05"
+        ],
+        "recipients": [
+          "E16",
+          "E05"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E05",
+        "requester_name": "Shweta Pawar",
+        "department": "Engineering",
+        "last_activity": "2026-12-20T06:33:11.576752",
+        "assigned_by_id": "E16",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0017": {
+        "id": "T0017",
+        "created_at": "2026-12-20T06:33:11.576756",
+        "requester_id": "E17",
+        "title": "New hire onboarding",
+        "body": "Onboarding kit for 2 new hires including laptops - \u20b955,000",
+        "amount": 55000,
+        "status": "open",
+        "assignee_ids": [
+          "E06"
+        ],
+        "approvers": [
+          "E06"
+        ],
+        "recipients": [
+          "E17",
+          "E06"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E06",
+        "requester_name": "Rahul Verma",
+        "department": "Operations",
+        "last_activity": "2026-12-20T06:33:11.576756",
+        "assigned_by_id": "E17",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0018": {
+        "id": "T0018",
+        "created_at": "2026-12-20T06:33:11.576760",
+        "requester_id": "E18",
+        "title": "Vendor evaluation trip",
+        "body": "Travel to evaluate manufacturing vendor - \u20b948,000 total",
+        "amount": 48000,
+        "status": "open",
+        "assignee_ids": [
+          "E09"
+        ],
+        "approvers": [
+          "E09"
+        ],
+        "recipients": [
+          "E18",
+          "E09"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E09",
+        "requester_name": "Zoya Singh",
+        "department": "IT",
+        "last_activity": "2026-12-20T06:33:11.576760",
+        "assigned_by_id": "E18",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0019": {
+        "id": "T0019",
+        "created_at": "2026-12-20T06:33:11.576765",
+        "requester_id": "E01",
+        "title": "Legal consultation",
+        "body": "Contract review for new supplier agreement - \u20b928,000",
+        "amount": 28000,
+        "status": "open",
+        "assignee_ids": [
+          "E05"
+        ],
+        "approvers": [
+          "E05"
+        ],
+        "recipients": [
+          "E01",
+          "E05"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E05",
+        "requester_name": "Rohan Desai",
+        "department": "Engineering",
+        "last_activity": "2026-12-20T06:33:11.576765",
+        "assigned_by_id": "E01",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0020": {
+        "id": "T0020",
+        "created_at": "2026-12-20T06:33:11.576771",
+        "requester_id": "E02",
+        "title": "Data center migration",
+        "body": "Migrate on-prem servers to hybrid cloud - budget \u20b9350,000",
+        "amount": 350000,
+        "status": "open",
+        "assignee_ids": [
+          "E05"
+        ],
+        "approvers": [
+          "E05",
+          "E11"
+        ],
+        "recipients": [
+          "E02",
+          "E05",
+          "E11"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E05",
+        "requester_name": "Neha Kulkarni",
+        "department": "Engineering",
+        "last_activity": "2026-12-20T06:33:11.576771",
+        "assigned_by_id": "E02",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0021": {
+        "id": "T0021",
+        "created_at": "2026-12-20T06:33:11.576776",
+        "requester_id": "E03",
+        "title": "Office renovation",
+        "body": "Q2 office renovation - new partitions and flooring - \u20b9420,000",
+        "amount": 420000,
+        "status": "open",
+        "assignee_ids": [
+          "E06"
+        ],
+        "approvers": [
+          "E06",
+          "E11"
+        ],
+        "recipients": [
+          "E03",
+          "E06",
+          "E11"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E06",
+        "requester_name": "Imran Shaikh",
+        "department": "Operations",
+        "last_activity": "2026-12-20T06:33:11.576776",
+        "assigned_by_id": "E03",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0022": {
+        "id": "T0022",
+        "created_at": "2026-12-20T06:33:11.576790",
+        "requester_id": "E04",
+        "title": "ERP system upgrade",
+        "body": "SAP S/4HANA licensing and implementation - \u20b9480,000",
+        "amount": 480000,
+        "status": "open",
+        "assignee_ids": [
+          "E07"
+        ],
+        "approvers": [
+          "E07",
+          "E11"
+        ],
+        "recipients": [
+          "E04",
+          "E07",
+          "E11"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E07",
+        "requester_name": "Kiran Patil",
+        "department": "Admin",
+        "last_activity": "2026-12-20T06:33:11.576790",
+        "assigned_by_id": "E04",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0023": {
+        "id": "T0023",
+        "created_at": "2026-12-20T06:33:11.576798",
+        "requester_id": "E05",
+        "title": "Security infrastructure",
+        "body": "Deploy enterprise-grade firewalls - \u20b9290,000",
+        "amount": 290000,
+        "status": "open",
+        "assignee_ids": [
+          "E05"
+        ],
+        "approvers": [
+          "E12",
+          "E11"
+        ],
+        "recipients": [
+          "E05",
+          "E05",
+          "E11"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Ms Fernandes",
+        "department": "Engineering",
+        "last_activity": "2026-12-20T06:33:11.576798",
+        "assigned_by_id": "E05",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0024": {
+        "id": "T0024",
+        "created_at": "2026-12-20T06:33:11.576803",
+        "requester_id": "E06",
+        "title": "HR software subscription",
+        "body": "BambooHR premium plan for 25 employees - \u20b9180,000",
+        "amount": 180000,
+        "status": "open",
+        "assignee_ids": [
+          "E06"
+        ],
+        "approvers": [
+          "E12",
+          "E11"
+        ],
+        "recipients": [
+          "E06",
+          "E06",
+          "E11"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Suresh Hegde",
+        "department": "Operations",
+        "last_activity": "2026-12-20T06:33:11.576803",
+        "assigned_by_id": "E06",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0025": {
+        "id": "T0025",
+        "created_at": "2026-12-20T06:33:11.576807",
+        "requester_id": "E07",
+        "title": "Marketing campaign",
+        "body": "Q4 digital marketing campaign across 3 channels - \u20b9320,000",
+        "amount": 320000,
+        "status": "open",
+        "assignee_ids": [
+          "E07"
+        ],
+        "approvers": [
+          "E12",
+          "E11"
+        ],
+        "recipients": [
+          "E07",
+          "E07",
+          "E11"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Anita Joshi",
+        "department": "Admin",
+        "last_activity": "2026-12-20T06:33:11.576807",
+        "assigned_by_id": "E07",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0026": {
+        "id": "T0026",
+        "created_at": "2026-12-20T06:33:11.576812",
+        "requester_id": "E08",
+        "title": "Office expansion",
+        "body": "Expand to new 5,000 sq ft office space - \u20b9650,000 deposit",
+        "amount": 650000,
+        "status": "open",
+        "assignee_ids": [
+          "E09"
+        ],
+        "approvers": [
+          "E09",
+          "E11",
+          "E12"
+        ],
+        "recipients": [
+          "E08",
+          "E09",
+          "E11",
+          "E12"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E09",
+        "requester_name": "Priya Nair",
+        "department": "IT",
+        "last_activity": "2026-12-20T06:33:11.576812",
+        "assigned_by_id": "E08",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0027": {
+        "id": "T0027",
+        "created_at": "2026-12-20T06:33:11.576818",
+        "requester_id": "E09",
+        "title": "R&D project funding",
+        "body": "AI research project budget for next 6 months - \u20b91,200,000",
+        "amount": 1200000,
+        "status": "open",
+        "assignee_ids": [
+          "E09"
+        ],
+        "approvers": [
+          "E12"
+        ],
+        "recipients": [
+          "E09",
+          "E09",
+          "E11",
+          "E12"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Vikram Rao",
+        "department": "IT",
+        "last_activity": "2026-12-20T06:33:11.576818",
+        "assigned_by_id": "E09",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0028": {
+        "id": "T0028",
+        "created_at": "2026-12-20T06:33:11.576824",
+        "requester_id": "E10",
+        "title": "Fleet vehicle purchase",
+        "body": "5 new company vehicles for field staff - \u20b9750,000",
+        "amount": 750000,
+        "status": "open",
+        "assignee_ids": [
+          "E11"
+        ],
+        "approvers": [
+          "E11",
+          "E12"
+        ],
+        "recipients": [
+          "E10",
+          "E12"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E11",
+        "requester_name": "Mr Shetty",
+        "department": "Finance",
+        "last_activity": "2026-12-20T06:33:11.576824",
+        "assigned_by_id": "E10",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0029": {
+        "id": "T0029",
+        "created_at": "2026-12-20T06:33:11.576829",
+        "requester_id": "E11",
+        "title": "Insurance policy",
+        "body": "Annual comprehensive business insurance renewal - \u20b9580,000",
+        "amount": 580000,
+        "status": "open",
+        "assignee_ids": [
+          "E11"
+        ],
+        "approvers": [
+          "E12"
+        ],
+        "recipients": [
+          "E11",
+          "E12"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": "E12",
+        "requester_name": "Lakshmi Iyer",
+        "department": "Finance",
+        "last_activity": "2026-12-20T06:33:11.576829",
+        "assigned_by_id": "E11",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0030": {
+        "id": "T0030",
+        "created_at": "2026-12-20T06:37:55.238119",
+        "requester_id": "E01",
+        "title": "5 laptops required for freshers.",
+        "body": "5 laptops required for freshers",
+        "amount": null,
+        "status": "open",
+        "assignee_ids": [],
+        "approvers": [],
+        "recipients": [
+          "E01",
+          "E05"
+        ],
+        "notifications_sent": [],
+        "history": [],
+        "workflow_stage": "submitted",
+        "work_history": [],
+        "current_approver": null,
+        "requester_name": "Rohan Desai",
+        "department": "Engineering",
+        "last_activity": "2026-12-20T06:37:55.238119",
+        "assigned_by_id": "E01",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      },
+      "T0031": {
+        "id": "T0031",
+        "created_at": "2026-12-20T07:14:05.077588",
+        "requester_id": "E01",
+        "title": "Test ticket from API",
+        "body": "This is a test ticket for debugging purposes",
+        "amount": null,
+        "status": "approved",
+        "assignee_ids": [],
+        "approvers": [],
+        "recipients": [
+          "E05",
+          "E01"
+        ],
+        "notifications_sent": [
+          {
+            "to": "E01",
+            "message": "Your request 'Test ticket from API' has been approved",
+            "at": "2026-12-20T10:46:28.411087"
+          },
+          {
+            "to": "E01",
+            "message": "Request T0031 approved",
+            "at": "2026-12-20T10:46:28.411366"
+          }
+        ],
+        "history": [
+          {
+            "at": "2026-12-20T10:46:28.411087",
+            "action": "approved",
+            "by": "E12",
+            "to": "approved"
+          }
+        ],
+        "workflow_stage": "approved",
+        "work_history": [],
+        "current_approver": null,
+        "requester_name": "Rohan Desai",
+        "department": "Engineering",
+        "last_activity": "2026-12-20T10:46:28.411087",
+        "assigned_by_id": "E01",
+        "assigned_at": "2026-12-20T11:10:16.802285"
+      }
+    },
+    "next_id": 32
+  },
+  "users": {
+    "E01": {
+      "id": "E01",
+      "password": "pbkdf2:sha256:600000$G35ChWQa0ErHRq89$aabdebd5fc16d4516ef9ebec905d5800ba25594b7c5999401eb197f3ad063a87",
+      "name": "Rohan Desai",
+      "department": "Engineering",
+      "role": "Developer",
+      "reports_to": "E05"
+    },
+    "E02": {
+      "id": "E02",
+      "password": "pbkdf2:sha256:600000$1sdaeI7HOXCvRYAp$ecac01c169a35c9591f57c9bfc21a095dfb2cfd185ba7eb924dda9fc8ecae31b",
+      "name": "Neha Kulkarni",
+      "department": "Engineering",
+      "role": "Developer",
+      "reports_to": "E05"
+    },
+    "E03": {
+      "id": "E03",
+      "password": "pbkdf2:sha256:600000$9ELXOoC6ACWKoffl$e0d25471ce319e7ae1e00c3ad5c53bf1359d3da0b54a6fb9e5110253bc2466ab",
+      "name": "Imran Shaikh",
+      "department": "Operations",
+      "role": "Coordinator",
+      "reports_to": "E06"
+    },
+    "E04": {
+      "id": "E04",
+      "password": "pbkdf2:sha256:600000$kihm0xqVWYoukmKn$a606ed48af8a3b9b2c5df04b8d7666575db6af2a6e0eaa295a96ded8a4519369",
+      "name": "Kiran Patil",
+      "department": "Admin",
+      "role": "Operations Coordinator",
+      "reports_to": "E05"
+    },
+    "E05": {
+      "id": "E05",
+      "password": "pbkdf2:sha256:600000$YhtBWTbBRliqRvIr$efecd08e22a6ef6418486f312b18f3f6b326b9493cb85761fc69409dac68938a",
+      "name": "Ms Fernandes",
+      "department": "Engineering",
+      "role": "Department Head"
+    },
+    "E06": {
+      "id": "E06",
+      "password": "pbkdf2:sha256:600000$go4D5F1NnLZVSTzv$471db41941021d8e2b0eb0ad37cc2222a0de308b2574447e262bc91f0759b1a9",
+      "name": "Suresh Hegde",
+      "department": "Operations",
+      "role": "Department Head",
+      "reports_to": "E06"
+    },
+    "E07": {
+      "id": "E07",
+      "password": "pbkdf2:sha256:600000$hUlaUA8pX8Ox2mUm$b1ab6ba417ca1d5d24077b712a2a942af906722ee727313c3be5cc6931ca2139",
+      "name": "Anita Joshi",
+      "department": "Admin",
+      "role": "Department Head",
+      "reports_to": "E07"
+    },
+    "E08": {
+      "id": "E08",
+      "password": "pbkdf2:sha256:600000$x9853JrCirNEfre2$95eee3b0b3df1e1f8a39b5b55ea280770089a1a59d4b681808934774e9bf8075",
+      "name": "Priya Nair",
+      "department": "IT",
+      "role": "IT Manager",
+      "reports_to": "E09"
+    },
+    "E09": {
+      "id": "E09",
+      "password": "pbkdf2:sha256:600000$zX6T1EuHOvB6HogU$e9f6898ecd09a91b9ee4737876ebc383acf74e002cb61246e360b2f3d8b77d48",
+      "name": "Vikram Rao",
+      "department": "IT",
+      "role": "Department Head"
+    },
+    "E10": {
+      "id": "E10",
+      "password": "pbkdf2:sha256:600000$hPj6FZT6RZ0MpC32$ed2425992aa568bec85d3c06b38e53288a34c84f67e4a6f840abd1dbc3a748ae",
+      "name": "Mr Shetty",
+      "department": "Finance",
+      "role": "Finance Controller",
+      "reports_to": "E12"
+    },
+    "E11": {
+      "id": "E11",
+      "password": "pbkdf2:sha256:600000$zhUwvPI5JT2OUevX$1cd562df11afdb37d12248c745f1adf9cd34c88293af08b25fdfc822686c331d",
+      "name": "Lakshmi Iyer",
+      "department": "Finance",
+      "role": "Finance Head",
+      "reports_to": "E12"
+    },
+    "E12": {
+      "id": "E12",
+      "password": "pbkdf2:sha256:600000$4WRRVj9ReiSmNolJ$128de7d68f872573171358b32192afa7bb384a8f4f6acbf113d96a5b7cdd38ab",
+      "name": "Arjun Mehta",
+      "department": "Management",
+      "role": "Director"
+    },
+    "E13": {
+      "id": "E13",
+      "password": "pbkdf2:sha256:600000$6U1bzeWmGSbIhC5e$8ffdc5536982e385bfa0409986134383baea0e60bc7674e647815d898717ed05",
+      "name": "Divya Bhat",
+      "department": "Procurement",
+      "role": "Procurement Officer"
+    },
+    "E14": {
+      "id": "E14",
+      "password": "pbkdf2:sha256:600000$n2rhlZdgBlBoGobW$b73797f85ce8b3813d2c56e374bfb8994b1cb57c470cd2aefb5ad4dcf823f6d8",
+      "name": "Manjunath Gowda",
+      "department": "Procurement",
+      "role": "Procurement Head"
+    },
+    "E15": {
+      "id": "E15",
+      "password": "pbkdf2:sha256:600000$gN9NqAo6QydSHni2$7271f8f44a788894f8f786616dba7eaa5993ba235e6f30579d3643848b87e417",
+      "name": "Farhan Khan",
+      "department": "HR",
+      "role": "HR Head"
+    },
+    "E16": {
+      "id": "E16",
+      "password": "pbkdf2:sha256:600000$cBL9nzoKvmhpIndE$c732eead1f36b506444ab3acaba536cd7ce82d69a0bdf6beb3fec40f7e0cac41",
+      "name": "Shweta Pawar",
+      "department": "Engineering",
+      "role": "Team Lead"
+    },
+    "E17": {
+      "id": "E17",
+      "password": "pbkdf2:sha256:600000$5fwdMsB5aLOeWNY6$2316dc8f5c388be3bb4318248157c7719e2ed13730b29ac941a196a08939d003",
+      "name": "Rahul Verma",
+      "department": "Operations",
+      "role": "Team Lead",
+      "reports_to": "E06"
+    },
+    "E18": {
+      "id": "E18",
+      "password": "pbkdf2:sha256:600000$GoCa1Y60gd11EJ7c$fb9bc01df75974df230c50ffc61c4a5d38a6f295ef65dad46a2b71534af43338",
+      "name": "Zoya Singh",
+      "department": "IT",
+      "role": "Support Engineer",
+      "reports_to": "E07"
+    }
+  },
+  "backup_timestamp": "2026-12-20T11:41:09.850961"
+}

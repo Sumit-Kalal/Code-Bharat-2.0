@@ -135,5 +135,65 @@
     "department": "IT",
     "role": "Support Engineer",
     "reports_to": "E07"
+  },
+  "E38": {
+    "id": "E38",
+    "password": "scrypt:32768:8:1$u7tBQiHJRwExZHnj$c896a4f97e3d8606f68e5197e50e1aa41c03b99d136fb47e3f4738a1d3effa98695f787a51eb644c56a752ecc59ad77c5964f3db1f3857ed7019cf0e5b276094",
+    "name": "Test User",
+    "email": "test@company.com",
+    "department": "Engineering",
+    "role": "Employee",
+    "employee_id": null,
+    "phone_number": null,
+    "designation": "Developer",
+    "created_at": "2026-12-20T12:24:30.053937"
+  },
+  "E39": {
+    "id": "E39",
+    "password": "scrypt:32768:8:1$UG1J7YWydtPzzHA8$64252e6b4f6788af283bc605e58ac0df107f40e08658df6e2d0b902daf2b2cb448d82f509279adafb399f70109c447c8b695c13d665f23d869782f97ab75feb0",
+    "name": "New User",
+    "email": "new@company.com",
+    "department": "Engineering",
+    "role": "Employee",
+    "employee_id": null,
+    "phone_number": null,
+    "designation": "Developer",
+    "created_at": "2026-12-20T12:26:09.807256"
+  },
+  "E40": {
+    "id": "E40",
+    "password": "scrypt:32768:8:1$Xpo6KOwRdN5QSBv2$0805c69d4e012a2c6a3842a586715aad3eb3b3e801ab04ea4fe510bfafb0406fde8ace66a163a6bcf1fe93752db4b818a31598842b4e5994a435edee4df63770",
+    "name": "New User",
+    "email": "new@company.com",
+    "department": "Engineering",
+    "role": "Employee",
+    "employee_id": null,
+    "phone_number": null,
+    "designation": "Developer",
+    "created_at": "2026-12-20T12:26:26.437877"
+  },
+  "E41": {
+    "id": "E41",
+    "password": "scrypt:32768:8:1$yFKsC0hWSLz9IPrR$c406ecb211f5e5e2bf3c4276ab07e01c74a1b4825314d6fc3986787a66031d047970d8b0a1bef0cb230e8c3c06259a833cef0ca848f80154cd4ec4e78c7db18f",
+    "name": "Test User",
+    "email": "test@company.com",
+    "department": "Engineering",
+    "role": "Employee",
+    "employee_id": null,
+    "phone_number": null,
+    "designation": "Developer",
+    "created_at": "2026-12-20T12:27:49.167805"
+  },
+  "E42": {
+    "id": "E42",
+    "password": "scrypt:32768:8:1$adEbZKGc4khaNT0m$a46cc3a148ac2ea6b693426340145c72c2333a21444bd0cb04eb6b19a03c4df66391621f995012400cd785a2d6bef1f813563c6fa033a528e6f91f171966fe4f",
+    "name": "Test User",
+    "email": "test@company.com",
+    "department": "Engineering",
+    "role": "Employee",
+    "employee_id": null,
+    "phone_number": null,
+    "designation": "Developer",
+    "created_at": "2026-12-20T12:31:59.526550"
   }
 }

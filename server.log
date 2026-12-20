@@ -1,0 +1,51 @@
+============================================================
+CommPulse AI - Communication Optimization Engine
+============================================================
+
+Data: 31 requests, 2475 history records, 18 employees
+
+=== ROUTING DEMO ===
+R001: 70,000 INR -> normal
+  Chain: Dept Head(E05)
+R002: 9,000 INR -> normal
+  Chain: Line Manager(E05)
+R003: 180,000 INR -> normal
+  Chain: Dept Head(E06) -> Finance Head(E11)
+
+=== TICKET MANAGEMENT DEMO ===
+Created tickets: T0043, T0044
+E05 (Dept Head) sees 22 tickets:
+  T0001: Laptop repair request
+  T0002: Office stationery
+  T0004: Conference room booking
+  T0005: IT helpdesk support
+  T0016: Catering service
+  T0019: Legal consultation
+  T0020: Data center migration
+  T0023: Security infrastructure
+  T0030: 5 laptops required for freshers.
+  T0031: Test ticket from API
+  T0032: Test Request
+  T0033: Test Request
+  T0034: Test
+  T0035: Major Infrastructure Project
+  T0036: Budget Request
+  T0037: Test Approval
+  T0038: Test Approval
+  T0039: Test Approval
+  T0040: Test Approval
+  T0041: Test
+  T0042: Approval Test
+  T0043: New laptop needed
+
+=== DELAY PREDICTION DEMO ===
+Average delay by department:
+  Finance: 40.7 hours
+  Director: 39.9 hours
+  IT: 18.6 hours
+  Dept head: 15.9 hours
+  Procurement: 12.3 hours
+
+============================================================
+Demo complete. System operational.
+============================================================

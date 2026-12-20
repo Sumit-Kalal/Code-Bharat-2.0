@@ -3,6 +3,8 @@ import json
 import re
 import uuid
 import hashlib
+import secrets
+import hashlib
 from datetime import datetime
 from functools import wraps
 from flask import Flask, render_template, request, jsonify, session, redirect, url_for
@@ -16,7 +18,13 @@ from delay_predictor import DelayPredictor
 from tickets import TicketSystem
 
 app = Flask(__name__)
-app.secret_key = 'commpulse_secure_key_2026_change_in_production'
+app.secret_key = os.environ.get('SECRET_KEY', secrets.token_hex(32))
+
+# Security: Configure session cookies securely
+app.config['SESSION_COOKIE_SECURE'] = False  # Set True in production with HTTPS
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+app.config['PERMANENT_SESSION_LIFETIME'] = 3600  # 1 hour
 
 # Core AI & System Engines
 mock_path = os.path.join(os.path.dirname(__file__), '..', 'ps2_mock_company')
@@ -221,6 +229,92 @@ def get_employees():
         }
     return jsonify(safe_users)
 
+@app.route('/api/requests/assigned-to-me', methods=['GET'])
+@login_required
+def get_assigned_to_me():
+    user_id = session['user_id']
+    all_tickets = list(ticket_sys.tickets['tickets'].values())
+    assigned = [t for t in all_tickets if user_id in t.get('assignee_ids', [])]
+    return jsonify(assigned)
+
+@app.route('/api/requests/submitted-by-me', methods=['GET'])
+@login_required
+def get_submitted_by_me():
+    user_id = session['user_id']
+    all_tickets = list(ticket_sys.tickets['tickets'].values())
+    submitted = [t for t in all_tickets if t.get('requester_id') == user_id]
+    return jsonify(submitted)
+
+@app.route('/api/requests/assigned-by-me', methods=['GET'])
+@login_required
+def get_assigned_by_me():
+    user_id = session['user_id']
+    all_tickets = list(ticket_sys.tickets['tickets'].values())
+    assigned_by = [t for t in all_tickets if t.get('assigned_by_id') == user_id]
+    return jsonify(assigned_by)
+
+@app.route('/api/requests/awaiting-approval', methods=['GET'])
+@login_required
+def get_awaiting_approval():
+    user_id = session['user_id']
+    all_tickets = list(ticket_sys.tickets['tickets'].values())
+    awaiting = [t for t in all_tickets if user_id == t.get('current_approver_id') and t.get('status') == 'open']
+    return jsonify(awaiting)
+
+@app.route('/api/requests/unassigned', methods=['GET'])
+@login_required
+def get_unassigned():
+    user_role = session.get('user_role', 'Employee')
+    if user_role not in ['Administrator', 'Department Head', 'Director']:
+        return jsonify([])
+
+    all_tickets = list(ticket_sys.tickets['tickets'].values())
+    unassigned = [t for t in all_tickets if not t.get('assignee_ids') and t.get('status') == 'open']
+    return jsonify(unassigned)
+
+@app.route('/api/requests/all', methods=['GET'])
+@login_required
+def get_all_requests():
+    """Get all requests the logged-in user is authorised to view."""
+    user_id = session['user_id']
+    user_role = session.get('user_role', 'Employee')
+    all_tickets = list(ticket_sys.tickets['tickets'].values())
+
+    # A user can see tickets where they are requester, assignee, approver, or have admin role
+    accessible = []
+    for t in all_tickets:
+        is_requester = t.get('requester_id') == user_id
+        is_assignee = user_id in t.get('assignee_ids', [])
+        is_approver = user_id in t.get('approvers', [])
+        is_admin = user_role in ['Department Head', 'Director', 'Administrator']
+
+        if is_requester or is_assignee or is_approver or is_admin:
+            accessible.append(t)
+
+    return jsonify(accessible)
+
+@app.route('/api/requests/completed', methods=['GET'])
+@login_required
+def get_completed_requests():
+    """Get all completed/resolved/closed requests the user can view."""
+    user_id = session['user_id']
+    user_role = session.get('user_role', 'Employee')
+    all_tickets = list(ticket_sys.tickets['tickets'].values())
+
+    completed = []
+    for t in all_tickets:
+        if t.get('status') in ['approved', 'rejected', 'resolved', 'closed']:
+            # User can see if they're requester, assignee, approver, or have admin role
+            is_requester = t.get('requester_id') == user_id
+            is_assignee = user_id in t.get('assignee_ids', [])
+            is_approver = user_id in t.get('approvers', [])
+            is_admin = user_role in ['Department Head', 'Director', 'Administrator']
+
+            if is_requester or is_assignee or is_approver or is_admin:
+                completed.append(t)
+
+    return jsonify(completed)
+
 @app.route('/api/pending', methods=['GET'])
 @login_required
 def get_pending_requests():
@@ -338,8 +432,9 @@ def create_ticket():
     requester_id = session['user_id']
     title = data.get('title', '')
     body = data.get('body', '')
+    assigned_by_id = data.get('assigned_by_id')  # Who delegated/assigned this request
 
-    ticket_id = ticket_sys.create_ticket(requester_id, title, body)
+    ticket_id = ticket_sys.create_ticket(requester_id, title, body, assigned_by_id=assigned_by_id)
     ticket = ticket_sys.tickets['tickets'].get(ticket_id)
     return jsonify(ticket)
 

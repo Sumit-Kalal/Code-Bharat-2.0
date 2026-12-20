@@ -610,10 +610,14 @@
     </header>
 
     <nav class="tabs">
-        <button class="tab-btn {% if selected_tab == 'dashboard' or not selected_tab %}active{% endif %}" onclick="switchTab('dashboard', this)">Dashboard</button>
-        <button class="tab-btn {% if selected_tab == 'compose' %}active{% endif %}" onclick="switchTab('compose', this)">Smart Request</button>
-        <button class="tab-btn {% if selected_tab == 'tickets' %}active{% endif %}" onclick="switchTab('tickets', this)">My Requests</button>
-        <button class="tab-btn {% if selected_tab == 'pending' %}active{% endif %}" onclick="switchTab('pending', this)">Pending</button>
+        <button class="tab-btn {% if selected_tab == 'all' or not selected_tab %}active{% endif %}" onclick="switchTab('all', this)">All Requests</button>
+        <button class="tab-btn {% if selected_tab == 'assigned_to_me' %}active{% endif %}" onclick="switchTab('assigned_to_me', this)">Assigned to Me</button>
+        <button class="tab-btn {% if selected_tab == 'submitted_by_me' %}active{% endif %}" onclick="switchTab('submitted_by_me', this)">Submitted by Me</button>
+        <button class="tab-btn {% if selected_tab == 'assigned_by_me' %}active{% endif %}" onclick="switchTab('assigned_by_me', this)">Assigned by Me</button>
+        <button class="tab-btn {% if selected_tab == 'awaiting_approval' %}active{% endif %}" onclick="switchTab('awaiting_approval', this)">Awaiting My Approval</button>
+        <button class="tab-btn {% if selected_tab == 'unassigned' %}active{% endif %}" onclick="switchTab('unassigned', this)">Unassigned Requests</button>
+        <button class="tab-btn {% if selected_tab == 'pending' %}active{% endif %}" onclick="switchTab('pending', this)">Pending Requests</button>
+        <button class="tab-btn {% if selected_tab == 'completed' %}active{% endif %}" onclick="switchTab('completed', this)">Completed Requests</button>
         <button class="tab-btn {% if selected_tab == 'bottlenecks' %}active{% endif %}" onclick="switchTab('bottlenecks', this)">Delay Analysis</button>
     </nav>
 
@@ -630,18 +634,38 @@
                 <div class="metric-sub">Tickets you've created</div>
             </div>
             <div class="metric-card">
-                <div class="metric-title">Pending Approval</div>
-                <div class="metric-value" id="kpiPending">0</div>
-                <div class="metric-sub">Awaiting your action</div>
+                <div class="metric-title">Assigned to Me</div>
+                <div class="metric-value" id="kpiAssignedToMe">0</div>
+                <div class="metric-sub">Requests assigned to you</div>
             </div>
             <div class="metric-card">
-                <div class="metric-title">Approval Chain Latency</div>
-                <div class="metric-value" style="color: #f59e0b;">~52 hrs</div>
-                <div class="metric-sub">Operations → Finance → Director</div>
+                <div class="metric-title">Submitted by Me</div>
+                <div class="metric-value" id="kpiSubmittedByMe">0</div>
+                <div class="metric-sub">Tickets you've created</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Assigned by Me</div>
+                <div class="metric-value" id="kpiAssignedByMe">0</div>
+                <div class="metric-sub">Requests you've assigned/delegated</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Awaiting Approval</div>
+                <div class="metric-value" id="kpiPending">0</div>
+                <div class="metric-sub">Requests awaiting your action</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Unassigned Requests</div>
+                <div class="metric-value" id="kpiUnassigned">0</div>
+                <div class="metric-sub">Requests without an assignee</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Completed Requests</div>
+                <div class="metric-value" id="kpiCompleted">0</div>
+                <div class="metric-sub">Requests with final resolution</div>
             </div>
         </div>
 
-        <section id="tab-dashboard" class="tab-content active">
+        <section id="tab-all" class="tab-content active">
             <div class="section-header">
                 <div>
                     <h2 class="section-title" id="dashboardWelcome">Welcome, User</h2>
@@ -671,6 +695,118 @@
             <div id="recentActivity">
                 <h4 style="color: var(--dark-navy); margin-bottom: 1rem;">Recent Activity</h4>
                 <div id="recentActivityList" style="color: var(--text-muted);">No recent activity</div>
+            </div>
+        </section>
+
+        <section id="tab-assigned_to_me" class="tab-content">
+
+            <div id="assignedToMeGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
+
+            <div id="assignedToMeEmpty" style="display: none; text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                <h3 style="color: var(--dark-navy); margin-bottom: 0.5rem;">No Assigned Requests</h3>
+                <p style="color: var(--text-muted);">No requests are currently assigned to you.</p>
+            </div>
+
+            <div id="assignedToMeLoading" style="display: none; text-align: center; padding: 2rem;">
+                <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                <p style="color: var(--text-muted);">Loading assigned requests...</p>
+            </div>
+        </section>
+
+        <section id="tab-submitted_by_me" class="tab-content">
+
+            <div id="submittedByMeGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
+
+            <div id="submittedByMeEmpty" style="display: none; text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                <h3 style="color: var(--dark-navy); margin-bottom: 0.5rem;">No Submitted Requests</h3>
+                <p style="color: var(--text-muted);">No tickets in your inbox.</p>
+            </div>
+
+            <div id="submittedByMeLoading" style="display: none; text-align: center; padding: 2rem;">
+                <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                <p style="color: var(--text-muted);">Loading your requests...</p>
+            </div>
+        </section>
+
+        <section id="tab-assigned_by_me" class="tab-content">
+
+            <div id="assignedByMeGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
+
+            <div id="assignedByMeEmpty" style="display: none; text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                <h3 style="color: var(--dark-navy); margin-bottom: 0.5rem;">No Assigned Requests</h3>
+                <p style="color: var(--text-muted);">You haven't assigned any requests to others.</p>
+            </div>
+
+            <div id="assignedByMeLoading" style="display: none; text-align: center; padding: 2rem;">
+                <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                <p style="color: var(--text-muted);">Loading your assigned requests...</p>
+            </div>
+        </section>
+
+        <section id="tab-awaiting_approval" class="tab-content">
+
+            <div id="awaitingApprovalGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
+
+            <div id="awaitingApprovalEmpty" style="display: none; text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                <h3 style="color: var(--dark-navy); margin-bottom: 0.5rem;">No Pending Approvals</h3>
+                <p style="color: var(--text-muted);">No requests are awaiting your action.</p>
+            </div>
+
+            <div id="awaitingApprovalLoading" style="display: none; text-align: center; padding: 2rem;">
+                <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                <p style="color: var(--text-muted);">Loading pending approvals...</p>
+            </div>
+        </section>
+
+        <section id="tab-unassigned" class="tab-content">
+
+            <div id="unassignedGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
+
+            <div id="unassignedEmpty" style="display: none; text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                <h3 style="color: var(--dark-navy); margin-bottom: 0.5rem;">No Unassigned Requests</h3>
+                <p style="color: var(--text-muted);">All requests have an assignee.</p>
+            </div>
+
+            <div id="unassignedLoading" style="display: none; text-align: center; padding: 2rem;">
+                <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                <p style="color: var(--text-muted);">Loading unassigned requests...</p>
+            </div>
+        </section>
+
+        <section id="tab-pending" class="tab-content">
+
+            <div id="pendingGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
+
+            <div id="pendingEmpty" style="display: none; text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                <h3 style="color: var(--dark-navy); margin-bottom: 0.5rem;">No Pending Requests</h3>
+                <p style="color: var(--text-muted);">All caught up! No requests are awaiting your action.</p>
+            </div>
+
+            <div id="pendingLoading" style="display: none; text-align: center; padding: 2rem;">
+                <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                <p style="color: var(--text-muted);">Loading pending requests...</p>
+            </div>
+        </section>
+
+        <section id="tab-completed" class="tab-content">
+
+            <div id="completedGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
+
+            <div id="completedEmpty" style="display: none; text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                <h3 style="color: var(--dark-navy); margin-bottom: 0.5rem;">No Completed Requests</h3>
+                <p style="color: var(--text-muted);">No requests have been completed yet.</p>
+            </div>
+
+            <div id="completedLoading" style="display: none; text-align: center; padding: 2rem;">
+                <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                <p style="color: var(--text-muted);">Loading completed requests...</p>
             </div>
         </section>
 
@@ -728,12 +864,6 @@
         </section>
 
         <section id="tab-pending" class="tab-content">
-            <div class="section-header">
-                <div>
-                    <h2 class="section-title">Pending Requests</h2>
-                    <p class="section-desc">Requests requiring your attention</p>
-                </div>
-            </div>
 
             <div id="pendingGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
 
@@ -828,12 +958,29 @@
                 targetSection.classList.add('active');
             }
 
+            // Update KPI counts when switching tabs
+            updateKPICounts(tabId);
+
             if (tabId === 'tickets') {
                 loadTickets();
             } else if (tabId === 'bottlenecks') {
                 loadBottlenecks();
             } else if (tabId === 'pending') {
                 loadPending();
+            } else if (tabId === 'all') {
+                loadAllRequests();
+            } else if (tabId === 'assigned_to_me') {
+                loadAssignedToMe();
+            } else if (tabId === 'submitted_by_me') {
+                loadSubmittedByMe();
+            } else if (tabId === 'assigned_by_me') {
+                loadAssignedByMe();
+            } else if (tabId === 'awaiting_approval') {
+                loadAwaitingApproval();
+            } else if (tabId === 'unassigned') {
+                loadUnassigned();
+            } else if (tabId === 'completed') {
+                loadCompleted();
             }
         }
 
@@ -1303,6 +1450,545 @@
             } catch (e) {
                 loadingIndicator.style.display = 'none';
                 container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading pending requests: ${e.message}</div>`;
+                console.error(e);
+            }
+        }
+
+        // Update KPI counts based on selected tab
+        function updateKPICounts(tabId) {
+            // Reset all KPIs first
+            document.getElementById('kpiTotalRequests').textContent = '0';
+            document.getElementById('kpiMyRequests').textContent = '0';
+            document.getElementById('kpiAssignedToMe').textContent = '0';
+            document.getElementById('kpiSubmittedByMe').textContent = '0';
+            document.getElementById('kpiAssignedByMe').textContent = '0';
+            document.getElementById('kpiPending').textContent = '0';
+            document.getElementById('kpiUnassigned').textContent = '0';
+            document.getElementById('kpiCompleted').textContent = '0';
+
+            // Show "Loading..." state while data loads
+            // KPIs will be updated when data is fetched
+        }
+
+        // Load all requests
+        async function loadAllRequests() {
+            try {
+                const res = await fetch('/api/requests/all');
+                if (!res.ok) throw new Error('Failed to load all requests: ' + res.status);
+                const tickets = await res.json();
+
+                document.getElementById('kpiTotalRequests').textContent = tickets.length;
+
+                const container = document.getElementById('ticketList');
+                const emptyMsg = document.getElementById('ticketEmpty');
+                emptyMsg.style.display = 'none';
+
+                if (!tickets || tickets.length === 0) {
+                    container.innerHTML = '';
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                const currentUserId = currentAuthUser;
+
+                container.innerHTML = tickets.map(t => {
+                    const isApprover = t.approvers && t.approvers.includes(currentUserId);
+                    const isRequester = t.requester_id === currentUserId;
+                    const empObj = employees[t.requester_id] || {};
+                    const reqEmp = { name: empObj.name || t.requester_id, department: empObj.department || '' };
+                    const approver = (t.approvers || []).map(a => employees[a] || { name: a, department: '' });
+
+                    const chainHtml = approver.length > 0
+                        ? approver.map(a => '<span class="chain-step">' + (a.name || a) + '</span>').join('<span class="chain-arrow">→</span>')
+                        : '<span class="chain-step">No Approver</span>';
+
+                    const getStatusBadgeClass = (status) => {
+                        const mapping = {
+                            'open': 'badge-awaiting',
+                            'approved': 'badge-approved',
+                            'rejected': 'badge-rejected',
+                            'in_progress': 'badge-in-progress',
+                            'resolved': 'badge-resolved',
+                            'awaiting_approval': 'badge-pending',
+                            'awaiting_info': 'awaiting-biz-badge'
+                        };
+                        return mapping[status] || 'badge-pending';
+                    };
+
+                    const statusLabel = (t.status || 'open').replace('_', ' ');
+
+                    const actionsHtml = (isApprover && t.status === 'open') ? `
+                        <div class="ticket-actions">
+                            <button class="btn btn-success" onclick="redirectToTicketDetail('${t.id}')">Approve</button>
+                            <button class="btn btn-danger" onclick="rejectTicket('${t.id}')">Reject</button>
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">Request Info</button>
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">View Details</button>
+                        </div>
+                    ` : (isRequester && t.status === 'open') ? `
+                        <div class="ticket-actions">
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">Add Comment</button>
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">View Details</button>
+                        </div>
+                    ` : (t.status === 'approved' || t.status === 'rejected') ? `
+                        <div class="ticket-actions">
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">View Details</button>
+                        </div>
+                    ` : `
+                        <div class="ticket-actions">
+                            <button class="btn" onclick="redirectToTicketDetail('${t.id}')">View Details</button>
+                        </div>
+                    `;
+
+                    return `
+                        <div class="ticket-card" onclick="redirectToTicketDetail('${t.id}')" style="cursor: pointer;">
+                            <div class="ticket-header">
+                                <div>
+                                    <span class="ticket-id">${t.id}</span>
+                                    <div class="ticket-title">${t.title}</div>
+                                </div>
+                                <span class="badge ${getStatusBadgeClass(t.status)}">${statusLabel}</span>
+                            </div>
+                            <div class="ticket-meta">
+                                <span>Created: ${t.created_at ? t.created_at.slice(0, 10) : ''}</span>
+                                <span>Amount: <strong>${t.amount ? '₹' + t.amount.toLocaleString() : 'Unspecified'}</strong></span>
+                                <span style="margin-left: auto;">Assigned: ${approver.length > 0 ? approver[0].name : 'Unassigned'}</span>
+                            </div>
+                            <div class="ticket-body">${t.body}</div>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                                ${actionsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                document.getElementById('ticketList').innerHTML = '<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading tickets: ' + e.message + '</div>';
+                console.error('Error loading tickets:', e);
+            }
+        }
+
+        // Load assigned to me requests
+        async function loadAssignedToMe() {
+            const container = document.getElementById('assignedToMeGrid');
+            const emptyMsg = document.getElementById('assignedToMeEmpty');
+            const loadingIndicator = document.getElementById('assignedToMeLoading');
+
+            container.innerHTML = '';
+            emptyMsg.style.display = 'none';
+            loadingIndicator.style.display = 'flex';
+
+            try {
+                const res = await fetch('/api/requests/assigned-to-me');
+                if (!res.ok) throw new Error('Failed to load assigned to me: ' + res.status);
+                const tickets = await res.json();
+
+                loadingIndicator.style.display = 'none';
+
+                if (!tickets || tickets.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                for (const t of tickets) {
+                    const emp = employees[t.requester_id] || {};
+                    const approver = (t.approvers && t.approvers[0])
+                        ? (employees[t.approvers[0]] || { name: t.approvers[0] })
+                        : { name: 'Unassigned' };
+
+                    const card = document.createElement('div');
+                    card.className = 'pending-card';
+                    card.innerHTML = `
+                        <div class="pending-header">
+                            <div>
+                                <div class="pending-title">${t.title}</div>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                                    <span class="pending-badge">${t.status.replace('_', ' ').toUpperCase()}</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">ID: ${t.id}</span>
+                                </div>
+                                <div class="pending-info">
+                                    <div>
+                                        <span style="color: var(--text-muted);">Requester</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${emp.name || t.requester_id}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Assigned To</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${approver.name || 'Unassigned'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Department</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${(employees[t.requester_id] || {}).department || 'N/A'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Submitted</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${t.created_at ? t.created_at.slice(0, 10) : 'N/A'}</div>
+                                    </div>
+                                </div>
+                                ${t.amount ? `<div style="margin-top: 0.5rem; font-size: 0.85rem;"><span style="color: var(--text-muted);">Amount:</span> <strong style="color: var(--text-dark);">₹${t.amount.toLocaleString()}</strong></div>` : ''}
+                            </div>
+                        </div>
+                        <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.9rem;" onclick="window.location.href='/requests/${t.id}'">View Details</button>
+                    `;
+                    container.appendChild(card);
+                }
+            } catch (e) {
+                loadingIndicator.style.display = 'none';
+                container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading assigned requests: ${e.message}</div>`;
+                console.error(e);
+            }
+        }
+
+        // Load submitted by me requests
+        async function loadSubmittedByMe() {
+            const container = document.getElementById('submittedByMeGrid');
+            const emptyMsg = document.getElementById('submittedByMeEmpty');
+            const loadingIndicator = document.getElementById('submittedByMeLoading');
+
+            container.innerHTML = '';
+            emptyMsg.style.display = 'none';
+            loadingIndicator.style.display = 'flex';
+
+            try {
+                const res = await fetch('/api/requests/submitted-by-me');
+                if (!res.ok) throw new Error('Failed to load submitted by me: ' + res.status);
+                const tickets = await res.json();
+
+                loadingIndicator.style.display = 'none';
+
+                if (!tickets || tickets.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                for (const t of tickets) {
+                    const emp = employees[t.requester_id] || {};
+                    const approver = (t.approvers && t.approvers[0])
+                        ? (employees[t.approvers[0]] || { name: t.approvers[0] })
+                        : { name: 'Unassigned' };
+
+                    const card = document.createElement('div');
+                    card.className = 'pending-card';
+                    card.innerHTML = `
+                        <div class="pending-header">
+                            <div>
+                                <div class="pending-title">${t.title}</div>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                                    <span class="pending-badge">${t.status.replace('_', ' ').toUpperCase()}</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">ID: ${t.id}</span>
+                                </div>
+                                <div class="pending-info">
+                                    <div>
+                                        <span style="color: var(--text-muted);">Requester</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${emp.name || t.requester_id}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Assigned To</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${approver.name || 'Unassigned'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Department</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${(employees[t.requester_id] || {}).department || 'N/A'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Submitted</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${t.created_at ? t.created_at.slice(0, 10) : 'N/A'}</div>
+                                    </div>
+                                </div>
+                                ${t.amount ? `<div style="margin-top: 0.5rem; font-size: 0.85rem;"><span style="color: var(--text-muted);">Amount:</span> <strong style="color: var(--text-dark);">₹${t.amount.toLocaleString()}</strong></div>` : ''}
+                            </div>
+                        </div>
+                        <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.9rem;" onclick="window.location.href='/requests/${t.id}'">View Details</button>
+                    `;
+                    container.appendChild(card);
+                }
+            } catch (e) {
+                loadingIndicator.style.display = 'none';
+                container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading submitted requests: ${e.message}</div>`;
+                console.error(e);
+            }
+        }
+
+        // Load assigned by me requests
+        async function loadAssignedByMe() {
+            const container = document.getElementById('assignedByMeGrid');
+            const emptyMsg = document.getElementById('assignedByMeEmpty');
+            const loadingIndicator = document.getElementById('assignedByMeLoading');
+
+            container.innerHTML = '';
+            emptyMsg.style.display = 'none';
+            loadingIndicator.style.display = 'flex';
+
+            try {
+                const res = await fetch('/api/requests/assigned-by-me');
+                if (!res.ok) throw new Error('Failed to load assigned by me: ' + res.status);
+                const tickets = await res.json();
+
+                loadingIndicator.style.display = 'none';
+
+                if (!tickets || tickets.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                for (const t of tickets) {
+                    const emp = employees[t.requester_id] || {};
+                    const approver = (t.approvers && t.approvers[0])
+                        ? (employees[t.approvers[0]] || { name: t.approvers[0] })
+                        : { name: 'Unassigned' };
+
+                    const card = document.createElement('div');
+                    card.className = 'pending-card';
+                    card.innerHTML = `
+                        <div class="pending-header">
+                            <div>
+                                <div class="pending-title">${t.title}</div>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                                    <span class="pending-badge">${t.status.replace('_', ' ').toUpperCase()}</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">ID: ${t.id}</span>
+                                </div>
+                                <div class="pending-info">
+                                    <div>
+                                        <span style="color: var(--text-muted);">Requester</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${emp.name || t.requester_id}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Assigned To</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${approver.name || 'Unassigned'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Department</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${(employees[t.requester_id] || {}).department || 'N/A'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Submitted</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${t.created_at ? t.created_at.slice(0, 10) : 'N/A'}</div>
+                                    </div>
+                                </div>
+                                ${t.amount ? `<div style="margin-top: 0.5rem; font-size: 0.85rem;"><span style="color: var(--text-muted);">Amount:</span> <strong style="color: var(--text-dark);">₹${t.amount.toLocaleString()}</strong></div>` : ''}
+                            </div>
+                        </div>
+                        <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.9rem;" onclick="window.location.href='/requests/${t.id}'">View Details</button>
+                    `;
+                    container.appendChild(card);
+                }
+            } catch (e) {
+                loadingIndicator.style.display = 'none';
+                container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading assigned by me requests: ${e.message}</div>`;
+                console.error(e);
+            }
+        }
+
+        // Load awaiting approval requests
+        async function loadAwaitingApproval() {
+            const container = document.getElementById('awaitingApprovalGrid');
+            const emptyMsg = document.getElementById('awaitingApprovalEmpty');
+            const loadingIndicator = document.getElementById('awaitingApprovalLoading');
+
+            container.innerHTML = '';
+            emptyMsg.style.display = 'none';
+            loadingIndicator.style.display = 'flex';
+
+            try {
+                const res = await fetch('/api/requests/awaiting-approval');
+                if (!res.ok) throw new Error('Failed to load awaiting approval: ' + res.status);
+                const tickets = await res.json();
+
+                loadingIndicator.style.display = 'none';
+
+                if (!tickets || tickets.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                for (const t of tickets) {
+                    const emp = employees[t.requester_id] || {};
+                    const approver = (t.approvers && t.approvers[0])
+                        ? (employees[t.approvers[0]] || { name: t.approvers[0] })
+                        : { name: 'Unassigned' };
+
+                    const card = document.createElement('div');
+                    card.className = 'pending-card';
+                    card.innerHTML = `
+                        <div class="pending-header">
+                            <div>
+                                <div class="pending-title">${t.title}</div>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                                    <span class="pending-badge">${t.status.replace('_', ' ').toUpperCase()}</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">ID: ${t.id}</span>
+                                </div>
+                                <div class="pending-info">
+                                    <div>
+                                        <span style="color: var(--text-muted);">Requester</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${emp.name || t.requester_id}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Assigned To</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${approver.name || 'Unassigned'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Department</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${(employees[t.requester_id] || {}).department || 'N/A'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Submitted</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${t.created_at ? t.created_at.slice(0, 10) : 'N/A'}</div>
+                                    </div>
+                                </div>
+                                ${t.amount ? `<div style="margin-top: 0.5rem; font-size: 0.85rem;"><span style="color: var(--text-muted);">Amount:</span> <strong style="color: var(--text-dark);">₹${t.amount.toLocaleString()}</strong></div>` : ''}
+                            </div>
+                        </div>
+                        <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.9rem;" onclick="window.location.href='/requests/${t.id}'">View Details</button>
+                    `;
+                    container.appendChild(card);
+                }
+            } catch (e) {
+                loadingIndicator.style.display = 'none';
+                container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading awaiting approval requests: ${e.message}</div>`;
+                console.error(e);
+            }
+        }
+
+        // Load unassigned requests
+        async function loadUnassigned() {
+            const container = document.getElementById('unassignedGrid');
+            const emptyMsg = document.getElementById('unassignedEmpty');
+            const loadingIndicator = document.getElementById('unassignedLoading');
+
+            container.innerHTML = '';
+            emptyMsg.style.display = 'none';
+            loadingIndicator.style.display = 'flex';
+
+            try {
+                const res = await fetch('/api/requests/unassigned');
+                if (!res.ok) throw new Error('Failed to load unassigned: ' + res.status);
+                const tickets = await res.json();
+
+                loadingIndicator.style.display = 'none';
+
+                if (!tickets || tickets.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                for (const t of tickets) {
+                    const emp = employees[t.requester_id] || {};
+                    const approver = (t.approvers && t.approvers[0])
+                        ? (employees[t.approvers[0]] || { name: t.approvers[0] })
+                        : { name: 'Unassigned' };
+
+                    const card = document.createElement('div');
+                    card.className = 'pending-card';
+                    card.innerHTML = `
+                        <div class="pending-header">
+                            <div>
+                                <div class="pending-title">${t.title}</div>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                                    <span class="pending-badge">${t.status.replace('_', ' ').toUpperCase()}</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">ID: ${t.id}</span>
+                                </div>
+                                <div class="pending-info">
+                                    <div>
+                                        <span style="color: var(--text-muted);">Requester</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${emp.name || t.requester_id}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Assigned To</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${approver.name || 'Unassigned'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Department</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${(employees[t.requester_id] || {}).department || 'N/A'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Submitted</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${t.created_at ? t.created_at.slice(0, 10) : 'N/A'}</div>
+                                    </div>
+                                </div>
+                                ${t.amount ? `<div style="margin-top: 0.5rem; font-size: 0.85rem;"><span style="color: var(--text-muted);">Amount:</span> <strong style="color: var(--text-dark);">₹${t.amount.toLocaleString()}</strong></div>` : ''}
+                            </div>
+                        </div>
+                        <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.9rem;" onclick="window.location.href='/requests/${t.id}'">View Details</button>
+                    `;
+                    container.appendChild(card);
+                }
+            } catch (e) {
+                loadingIndicator.style.display = 'none';
+                container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading unassigned requests: ${e.message}</div>`;
+                console.error(e);
+            }
+        }
+
+        // Load completed requests
+        async function loadCompleted() {
+            const container = document.getElementById('completedGrid');
+            const emptyMsg = document.getElementById('completedEmpty');
+            const loadingIndicator = document.getElementById('completedLoading');
+
+            container.innerHTML = '';
+            emptyMsg.style.display = 'none';
+            loadingIndicator.style.display = 'flex';
+
+            try {
+                const res = await fetch('/api/requests/completed');
+                if (!res.ok) throw new Error('Failed to load completed requests: ' + res.status);
+                const tickets = await res.json();
+
+                loadingIndicator.style.display = 'none';
+
+                if (!tickets || tickets.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                for (const t of tickets) {
+                    const emp = employees[t.requester_id] || {};
+                    const statusMap = {
+                        'open': 'Pending Approval',
+                        'awaiting_approval': 'Pending Approval',
+                        'awaiting_ack': 'Awaiting Acknowledgement',
+                        'awaiting_info': 'Awaiting Info',
+                        'in_progress': 'In Progress',
+                        'in_review': 'In Review',
+                        'assigned': 'Assigned to Department',
+                        'resolved': 'Resolved',
+                        'approved': 'Approved',
+                        'rejected': 'Rejected',
+                        'closed': 'Closed',
+                        'auto_approved': 'Auto Approved'
+                    };
+
+                    const card = document.createElement('div');
+                    card.className = 'pending-card';
+                    card.innerHTML = `
+                        <div class="pending-header">
+                            <div>
+                                <div class="pending-title">${t.title}</div>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                                    <span class="pending-badge ${t.status === 'approved' || t.status === 'rejected' ? 'badge-approved' : 'badge-awaiting'}">${statusMap[t.status] || t.status.replace('_', ' ').toUpperCase()}</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">ID: ${t.id}</span>
+                                </div>
+                                <div class="pending-info">
+                                    <div>
+                                        <span style="color: var(--text-muted);">Requester</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${emp.name || t.requester_id}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Department</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${(employees[t.requester_id] || {}).department || 'N/A'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Submitted</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${t.created_at ? t.created_at.slice(0, 10) : 'N/A'}</div>
+                                    </div>
+                                </div>
+                                ${t.amount ? `<div style="margin-top: 0.5rem; font-size: 0.85rem;"><span style="color: var(--text-muted);">Amount:</span> <strong style="color: var(--text-dark);">₹${t.amount.toLocaleString()}</strong></div>` : ''}
+                            </div>
+                        </div>
+                        <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.9rem;" onclick="window.location.href='/requests/${t.id}'">View Details</button>
+                    `;
+                    container.appendChild(card);
+                }
+            } catch (e) {
+                loadingIndicator.style.display = 'none';
+                container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading completed requests: ${e.message}</div>`;
                 console.error(e);
             }
         }

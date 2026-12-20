@@ -43,6 +43,9 @@ class TicketSystem:
                     t.setdefault('notifications_sent', [])
                     if 'current_approver' not in t:
                         t['current_approver'] = t.get('approvers', [None])[0] if t.get('approvers') else None
+                    # Also set current_approver_id for backward compatibility with new code
+                    if 'current_approver_id' not in t:
+                        t['current_approver_id'] = t.get('current_approver')
                     if 'requester_name' not in t and 'requester_id' in t:
                         requester = self.employees.get(t['requester_id'], {})
                         t['requester_name'] = requester.get('name', t['requester_id'])
@@ -58,7 +61,7 @@ class TicketSystem:
         with open(self.tickets_file, 'w') as f:
             json.dump(self.tickets, f, indent=2, default=str)
 
-    def create_ticket(self, requester_id, title, body, assignee_ids=None):
+    def create_ticket(self, requester_id, title, body, assignee_ids=None, assigned_by_id=None):
         ticket_id = "T" + str(self.tickets['next_id']).zfill(4)
         self.tickets['next_id'] += 1
 
@@ -86,6 +89,8 @@ class TicketSystem:
             "assignee_ids": assignee_ids or [],
             "approvers": approvers,
             "current_approver": approvers[0] if approvers else None,
+            "current_approver_id": approvers[0] if approvers else None,  # NEW: Track for API compatibility
+            "assigned_by_id": assigned_by_id,  # Track who assigned/delegated this request
             "recipients": list(recipients),
             "work_history": [],
             "history": [],
@@ -202,9 +207,15 @@ class TicketSystem:
             return None, "Ticket not found"
 
         user = self.employees.get(actor_id, {})
-        is_approver = actor_id in ticket.get("approvers", [])
-        is_admin = user.get("role") in ["Administrator", "Director", "Department Head"]
-        is_requester = actor_id == ticket.get("requester_id")
+        approvers = ticket.get("approvers", [])
+        current_approver_id = ticket.get("current_approver_id")
+
+        is_approver = actor_id == current_approver_id
+        is_admin = user.get("role") in ["Administrator", "Director"]
+
+        # Policy: Cannot approve your own request
+        if actor_id == ticket.get("requester_id") and action == "approve":
+            return None, "Policy violation: Cannot approve your own request"
 
         if not is_approver and not is_admin:
             return None, "Not authorized to perform this action"
@@ -213,30 +224,42 @@ class TicketSystem:
         result = {"ticket_id": ticket_id, "actor": actor_id, "at": now.isoformat()}
 
         if action == "approve":
-            ticket["status"] = "approved"
-            ticket["workflow_stage"] = "approved"
+            # Multi-stage approval logic
+            current_index = approvers.index(actor_id) if actor_id in approvers else -1
+
+            if current_index != -1 and current_index < len(approvers) - 1:
+                # Advance to next approver
+                next_approver = approvers[current_index + 1]
+                ticket["current_approver_id"] = next_approver
+                ticket["workflow_stage"] = "awaiting_approval"
+                status_msg = (
+                    f"Approved by {user.get('name')}, "
+                    f"pending {self.employees.get(next_approver, {}).get('name')}"
+                )
+                result["status"] = "pending_next_approval"
+            else:
+                # Final approval
+                ticket["status"] = "approved"
+                ticket["workflow_stage"] = "approved"
+                ticket["current_approver_id"] = None
+                status_msg = "Fully approved"
+                result["status"] = "approved"
+
             ticket["last_activity"] = now.isoformat()
-            ticket["current_approver"] = None
 
             history_entry = {
                 "at": now.isoformat(),
                 "action": "approved",
                 "by": actor_id,
-                "to": "approved"
+                "to": ticket["status"],
+                "details": status_msg
             }
             if comment:
                 history_entry["comment"] = comment
             ticket["history"].append(history_entry)
 
-            ticket.setdefault("notifications_sent", []).append({
-                "to": ticket.get("requester_id"),
-                "message": f"Your request '{ticket.get('title')}' has been approved",
-                "at": now.isoformat()
-            })
-            self.notify_user(ticket.get("requester_id"), f"Request {ticket_id} approved", ticket_id)
-
-            result["status"] = "approved"
-            result["message"] = "Request approved successfully"
+            self.notify_user(ticket.get("requester_id"), f"Request {ticket_id}: {status_msg}", ticket_id)
+            result["message"] = status_msg
 
         elif action == "reject":
             ticket["status"] = "rejected"
