@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommPulse AI - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #5089aa 0%, #f5f7f9 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .logo {
+            display: inline-block;
+            background: linear-gradient(135deg, #5089aa, #fecdd6);
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #183344;
+            margin-bottom: 0.4rem;
+        }
+
+        .subtitle {
+            color: #405766;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #183344;
+            margin-bottom: 0.5rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1.5px solid #dce8ee;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            color: #183344;
+            background: #ffffff;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #5089aa;
+            box-shadow: 0 0 0 3px rgba(80, 137, 170, 0.15);
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #405766;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            padding: 0;
+            margin: 0;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            color: #374151;
+        }
+
+        .forgot-password {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #5089aa;
+        }
+
+        .forgot-password a {
+            text-decoration: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.9rem;
+            background: linear-gradient(135deg, #5089aa, #fecdd6);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(80, 137, 170, 0.3);
+        }
+
+        .error-message {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            color: #dc2626;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .switch-link {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #64778a;
+        }
+
+        .switch-link a {
+            color: #5089aa;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .switch-link a:hover {
+            text-decoration: underline;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="logo">CP</div>
+        <h1>Welcome to CommPulse AI</h1>
+        <p class="subtitle">Enter your credentials to access your account</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="email">Work Email</label>
+                <input type="email" id="email" placeholder="Enter your company email" required autocomplete="username">
+            </div>
+
+            <div class="input-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+                    <button type="button" class="toggle-password" onclick="togglePassword()">Show</button>
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="rememberMe">
+                <label for="rememberMe">Remember me on this device</label>
+            </div>
+
+            <button type="submit" class="btn">Sign In</button>
+
+            <div class="error-message" id="errorMessage"></div>
+
+            <div class="forgot-password">
+                <a href="#">Forgot password?</a>
+            </div>
+        </form>
+
+        <div class="switch-link">
+            Don't have an account? <a href="/register">Register for access</a>
+        </div>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: #5089aa; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+            <span style="color: #405766; font-size: 0.95rem;">Signing in...</span>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const pwd = document.getElementById('password');
+            pwd.type = pwd.type === 'password' ? 'text' : 'password';
+            document.querySelector('#password + .toggle-password').textContent = pwd.type === 'password' ? 'Show' : 'Hide';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.style.display = 'none';
+
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.style.display = 'flex';
+
+            // Extract user ID from email
+            const userId = email.split('@')[0].toUpperCase();
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_id: userId, password: password })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    if (rememberMe) {
+                        // Store reminder in localStorage
+                        localStorage.setItem('commpulse_remember_user', JSON.stringify({
+                            user_id: data.user_id,
+                            name: data.name,
+                            role: data.role,
+                            timestamp: Date.now()
+                        }));
+                    }
+                    window.location.href = '/';
+                } else {
+                    errorMessage.textContent = data.error || 'Invalid credentials';
+                    errorMessage.style.display = 'block';
+                }
+            } catch (e) {
+                errorMessage.textContent = 'Connection error. Please try again.';
+                errorMessage.style.display = 'block';
+            } finally {
+                loadingOverlay.style.display = 'none';
+            }
+        });
+
+        // Check if already logged in
+        async function init() {
+            const meRes = await fetch('/api/auth/me');
+            if (meRes.ok) {
+                const me = await meRes.json();
+                if (me.authenticated) {
+                    window.location.href = '/';
+                }
+            }
+
+            // Check for remembered user
+            const remembered = localStorage.getItem('commpulse_remember_user');
+            if (remembered) {
+                try {
+                    const data = JSON.parse(remembered);
+                    // Pre-fill email if reminder is recent (less than 30 days)
+                    if (Date.now() - data.timestamp < 30 * 24 * 60 * 60 * 1000) {
+                        document.getElementById('email').value = data.user_id + '@company.com';
+                    }
+                } catch (e) {
+                    localStorage.removeItem('commpulse_remember_user');
+                }
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

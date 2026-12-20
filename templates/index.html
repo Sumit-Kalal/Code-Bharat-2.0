@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommPulse AI - Corporate Communication System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #5089aa;
+            --primary-pink: #fecdd6;
+            --dark-navy: #183344;
+            --text-light: #ffffff;
+            --text-muted: #405766;
+            --text-dark: #183344;
+            --card-bg: #ffffff;
+            --border-color: #dce8ee;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --placeholder: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #5089aa 0%, #f5f7f9 100%);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        header {
+            background: var(--primary-blue);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-pink));
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .brand-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .brand-tag {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+        }
+
+        .user-switcher {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-chip {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(255, 255, 255, 0.3);
+        }
+
+        nav.tabs {
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 1rem 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-blue);
+        }
+
+        .tab-btn.active {
+            color: var(--primary-blue);
+            border-bottom-color: var(--primary-blue);
+        }
+
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .metric-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .metric-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+        }
+
+        .metric-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .ticket-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .ticket-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .ticket-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-blue);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .ticket-id {
+            font-size: 0.8rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ticket-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-top: 0.2rem;
+            color: var(--dark-navy);
+        }
+
+        .ticket-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .badge {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-pending { background: #fee2e2; color: #991b1b; }
+        .badge-in-progress { background: #dbeafe; color: #1e40af; }
+        .badge-awaiting { background: #fee2e2; color: #991b1b; }
+        .badge-approved { background: #dcfce7; color: #166534; }
+        .badge-rejected { background: #fee2e2; color: #991b1b; }
+        .badge-resolved { background: #dcfce7; color: #166534; }
+        .pending-badge { background: #fee2e2; color: #991b1b; }
+        .awaiting-biz-badge { background: #fff7ed; color: #92400e; }
+        .awaiting-rev-badge { background: #e0e7ff; color: #312e81; }
+        .in-review-badge { background: #f3e8ff; color: #5b21b1; }
+
+        .ticket-body {
+            background: #f8fafc;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: #475569;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .ticket-chain {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .chain-step {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .chain-arrow {
+            color: var(--border);
+        }
+
+        .ticket-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-pink));
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #047857);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 8px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .btn-danger:hover {
+            box-shadow: 0 8px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        .compose-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            background: white;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-dark);
+            padding: 0.85rem 1rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(80, 137, 170, 0.15);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .preview-card {
+            background: white;
+            border: 1px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .ai-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .preview-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .preview-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .preview-val {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .alert-box {
+            background: #fff1f0;
+            border: 1px solid #fecaca;
+            color: #c2410c;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+        }
+
+        .policy-layout {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .compose-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+        }
+
+        .section-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 1024px) {
+            .compose-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-card {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            main {
+                padding: 1rem;
+            }
+
+            nav.tabs {
+                overflow-x: auto;
+                gap: 1rem;
+            }
+
+            .tab-btn {
+                padding: 0.75rem 0.5rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .pending-badge { background: #fef2f2; color: #dc2626; }
+        .awaiting-biz-badge { background: #fff7ed; color: #92400e; }
+        .awaiting-rev-badge { background: #f0f4ff; color: #1e40af; }
+        .in-review-badge { background: #f5f3ff; color: #5b21b1; }
+
+        .pending-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .pending-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--primary-blue);
+        }
+
+        .pending-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .pending-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .pending-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+
+        .pending-action {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        #ticketDetailModal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            padding: 0.7rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Error message display (server-side rendered) -->
+    <div id="errorMessage" style="display: {% if error %}flex{% else %}none{% endif %}; position: fixed; top: 60px; left: 0; right: 0; z-index: 1000; justify-content: center;">
+        <div style="background: #fee2e2; border: 1px solid #fecaca; color: #c2410c; padding: 1rem 1.5rem; border-radius: 8px; max-width: 400px; margin: 0 auto; text-align: center;">
+            <strong>Error:</strong> {{ error if error else '' }}
+            <button onclick="closeError()" style="margin-left: 1rem; background: none; border: none; color: #c2410c; cursor: pointer; font-weight: bold;">x</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="brand">
+            <div class="brand-logo">CP</div>
+            <div>
+                <span class="brand-title">CommPulse AI</span>
+                <span class="brand-tag">Corporate Communication Optimizer</span>
+            </div>
+        </div>
+        <div class="user-switcher">
+            <span style="font-size: 0.85rem; color: var(--text-muted);">Signed in as:</span>
+            <div id="userBadge" class="user-chip">Loading...</div>
+            <button class="logout-btn" onclick="logout()">Sign Out</button>
+        </div>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="switchTab('dashboard', this)">Dashboard</button>
+        <button class="tab-btn" onclick="switchTab('compose', this)">Smart Request</button>
+        <button class="tab-btn" onclick="switchTab('tickets', this)">My Requests</button>
+        <button class="tab-btn" onclick="switchTab('pending', this)">Pending</button>
+        <button class="tab-btn" onclick="switchTab('bottlenecks', this)">Delay Analysis</button>
+        <button class="tab-btn" onclick="switchTab('policy', this)">Policy AI</button>
+    </nav>
+
+    <main>
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-title">Total Requests</div>
+                <div class="metric-value" id="kpiTotalRequests">0</div>
+                <div class="metric-sub">All requests in system</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Your Requests</div>
+                <div class="metric-value" id="kpiMyRequests">0</div>
+                <div class="metric-sub">Tickets you've created</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Pending Approval</div>
+                <div class="metric-value" id="kpiPending">0</div>
+                <div class="metric-sub">Awaiting your action</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Approval Chain Latency</div>
+                <div class="metric-value" style="color: #f59e0b;">~52 hrs</div>
+                <div class="metric-sub">Operations → Finance → Director</div>
+            </div>
+        </div>
+
+        <section id="tab-dashboard" class="tab-content active">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title" id="dashboardWelcome">Welcome, User</h2>
+                    <p class="section-desc">Your communication dashboard at a glance</p>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <div class="form-card" style="background: #f0f9ff;">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 1rem;">Quick Actions</h4>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <button class="btn" style="flex: 1; min-width: 120px;" onclick="switchTab('compose')">New Request</button>
+                        <button class="btn btn-success" style="flex: 1; min-width: 120px;" onclick="switchTab('pending')">View Pending</button>
+                    </div>
+                </div>
+
+                <div style="background: white; border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border-color);">
+                    <h4 style="color: var(--dark-navy); margin-bottom: 1rem; font-size: 1rem;">Your Profile</h4>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                        <div><strong>Name:</strong> <span id="profileName">-</span></div>
+                        <div><strong>Department:</strong> <span id="profileDept">-</span></div>
+                        <div><strong>Role:</strong> <span id="profileRole">-</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="recentActivity">
+                <h4 style="color: var(--dark-navy); margin-bottom: 1rem;">Recent Activity</h4>
+                <div id="recentActivityList" style="color: var(--text-muted);">No recent activity</div>
+            </div>
+        </section>
+
+        <section id="tab-compose" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">AI-Assisted Request Creation</h2>
+                <p class="section-desc">Describe what you need and let AI route it</p>
+            </div>
+            <div class="compose-layout">
+                <div class="form-card">
+                    <div class="form-group">
+                        <label class="form-label">Request Title</label>
+                        <input id="reqTitle" type="text" class="form-input" placeholder="e.g. 5 Dev Laptops for new joiners">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Request Description (Natural Language)</label>
+                        <textarea id="reqBody" class="form-textarea" oninput="onBodyInput()" placeholder="Describe what you need, estimated amount (e.g. 70,000 INR), preferred vendor, and urgency..."></textarea>
+                    </div>
+                    <button class="btn" onclick="submitTicket()" style="width: 100%; padding: 0.85rem; font-size: 1rem;">Route Request Automatically</button>
+                </div>
+
+                <div class="preview-card">
+                    <div class="ai-header">
+                        <span class="icon-text">Analysis</span> AI Intelligent Analysis
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">Extracted Amount</span>
+                        <span class="preview-val" id="prevAmount" style="color: #2563eb;">None detected</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">Urgency Classification</span>
+                        <span class="preview-val" id="prevUrgency">NORMAL</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">Predicted Approval Path</span>
+                        <span class="preview-val" id="prevChain" style="font-size: 0.9rem; font-weight: 500;">Type to route...</span>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-label">Predicted Turnaround</span>
+                        <span class="preview-val" id="prevHours">--</span>
+                    </div>
+                    <div id="prevAlert" class="alert-box" style="display: none;"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-bottlenecks" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">Delay Analysis</h2>
+                <p class="section-desc">Average latency by department (2,475 hand-offs analyzed)</p>
+            </div>
+            <div class="form-card" style="max-width: 800px;">
+                <div id="bottleneckList" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+            </div>
+        </section>
+
+        <section id="tab-policy" class="tab-content">
+            <div class="policy-layout">
+                <div class="section-header">
+                    <h2 class="section-title">Policy Knowledge Assistant</h2>
+                    <p class="section-desc">Resolve questions from corporate policies P01-P10</p>
+                </div>
+
+                <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+                    <input id="policyQuery" type="text" class="form-input" placeholder="e.g. What is the limit for buying a keyboard without approval?" onkeypress="handlePolicyKey(event)">
+                    <button class="btn" onclick="askPolicy()">Ask AI</button>
+                </div>
+
+                <div id="policyResponse" class="form-card" style="display: none;">
+                    <h4 style="color: var(--primary-blue); margin-bottom: 0.75rem;" id="policyDocTitle">Policy Source</h4>
+                    <pre id="policyDocBody" style="white-space: pre-wrap; font-size: 0.9rem; color: #475569; line-height: 1.5;"></pre>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-pending" class="tab-content">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Pending Requests</h2>
+                    <p class="section-desc">Requests requiring your attention</p>
+                </div>
+            </div>
+
+            <div id="pendingGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;"></div>
+
+            <div id="pendingEmpty" style="display: none; text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📋</div>
+                <h3 style="color: var(--dark-navy); margin-bottom: 0.5rem;">No Pending Requests</h3>
+                <p style="color: var(--text-muted);">All caught up! No requests are awaiting your action.</p>
+            </div>
+
+            <div id="pendingLoading" style="display: none; text-align: center; padding: 2rem;">
+                <div style="width: 40px; height: 40px; border: 4px solid #e5e7eb; border-top-color: var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                <p style="color: var(--text-muted);">Loading pending requests...</p>
+            </div>
+        </section>
+
+        <section id="tab-tickets" class="tab-content">
+            <div class="section-header">
+                <h2 class="section-title">My Requests</h2>
+                <p class="section-desc">Tickets you've submitted</p>
+            </div>
+            <div id="ticketList" class="ticket-list"></div>
+
+            <div id="ticketEmpty" style="display: none; text-align: center; padding: 3rem;">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">🎫</div>
+                <h3 style="color: var(--dark-navy); margin-bottom: 0.5rem;">No Tickets Found</h3>
+                <p style="color: var(--text-muted);">No tickets in your inbox.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        let employees = {};
+        let currentAuthUser = null;
+        let debounceTimer = null;
+
+        // Initialize employees from server-side data (for /requests/:id routes)
+        {% if employees %}
+        employees = {{ employees | tojson }};
+        {% endif %}
+
+        async function init() {
+            try {
+                const meRes = await fetch('/api/auth/me');
+                if (!meRes.ok) {
+                    window.location.href = '/login';
+                    return;
+                }
+
+                const me = await meRes.json();
+                currentAuthUser = me.user_id;
+
+                // Set user badge
+                const nameParts = me.name.split(' ');
+                document.getElementById('userBadge').textContent = nameParts[0] || 'User';
+
+                // Set profile sections
+                document.getElementById('profileName').textContent = me.name;
+                document.getElementById('profileDept').textContent = me.department || 'N/A';
+                document.getElementById('profileRole').textContent = me.role || 'Employee';
+                document.getElementById('dashboardWelcome').textContent = `Welcome, ${me.name}`;
+
+                // Use server-side employees if available, otherwise fetch
+                if (Object.keys(employees).length === 0) {
+                    const empRes = await fetch('/api/employees');
+                    employees = await empRes.json();
+                }
+
+                loadTickets();
+                loadBottlenecks();
+
+                // Handle direct navigation to /requests/:ticketId
+                const errorEl = document.getElementById('errorMessage');
+                if (errorEl && errorEl.style.display === 'flex') {
+                    closeError();
+                }
+            } catch (e) {
+                console.error('Init error:', e);
+                window.location.href = '/login';
+            }
+        }
+
+        function switchTab(tabId, clickedBtn) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(sec => sec.classList.remove('active'));
+
+            if (clickedBtn) {
+                clickedBtn.classList.add('active');
+            }
+            const targetSection = document.getElementById('tab-' + tabId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+            }
+
+            if (tabId === 'tickets') {
+                loadTickets();
+            } else if (tabId === 'bottlenecks') {
+                loadBottlenecks();
+            } else if (tabId === 'pending') {
+                loadPending();
+            }
+        }
+
+        async function loadTickets() {
+            try {
+                const res = await fetch('/api/tickets');
+                if (!res.ok) {
+                    throw new Error('Failed to load tickets: ' + res.status);
+                }
+                const tickets = await res.json();
+
+                document.getElementById('kpiTotalRequests').textContent = tickets.length;
+
+                const container = document.getElementById('ticketList');
+                const emptyMsg = document.getElementById('ticketEmpty');
+                emptyMsg.style.display = 'none';
+
+                if (!tickets || tickets.length === 0) {
+                    container.innerHTML = '';
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                // Filter tickets to show only user's own tickets (both as requester and as approver)
+                const userTickets = tickets.filter(t =>
+                    t.requester_id === currentAuthUser ||
+                    (t.approvers && t.approvers.includes(currentAuthUser))
+                );
+
+                if (userTickets.length === 0) {
+                    container.innerHTML = '';
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                const currentUserId = currentAuthUser;
+
+                container.innerHTML = userTickets.map(t => {
+                    const isApprover = t.approvers && t.approvers.includes(currentUserId);
+                    const isRequester = t.requester_id === currentUserId;
+                    const empObj = employees[t.requester_id] || {};
+                    const reqEmp = { name: empObj.name || t.requester_id, department: empObj.department || '' };
+                    const approver = (t.approvers || []).map(a => employees[a] || { name: a, department: '' });
+
+                    const chainHtml = approver.length > 0
+                        ? approver.map(a => '<span class="chain-step">' + (a.name || a) + '</span>').join('<span class="chain-arrow">→</span>')
+                        : '<span class="chain-step">No Approver</span>';
+
+                    const getStatusBadgeClass = (status) => {
+                        const mapping = {
+                            'open': 'badge-awaiting',
+                            'approved': 'badge-approved',
+                            'rejected': 'badge-rejected',
+                            'in_progress': 'badge-in-progress',
+                            'resolved': 'badge-resolved',
+                            'awaiting_approval': 'badge-pending',
+                            'awaiting_info': 'awaiting-biz-badge'
+                        };
+                        return mapping[status] || 'badge-pending';
+                    };
+
+                    const statusLabel = (t.status || 'open').replace('_', ' ');
+
+                    const actionsHtml = (isApprover && t.status === 'open') ? `
+                        <div class="ticket-actions">
+                            <button class="btn btn-success" onclick="showApprovalModal('${t.id}', 'approve')">Approve</button>
+                            <button class="btn btn-danger" onclick="showApprovalModal('${t.id}', 'reject')">Reject</button>
+                            <button class="btn" onclick="showApprovalModal('${t.id}', 'request_info')">Request Info</button>
+                        </div>
+                    ` : (isRequester && t.status === 'open') ? `
+                        <div class="ticket-actions">
+                            <button class="btn" onclick="showCommentModal('${t.id}')">Add Comment</button>
+                        </div>
+                    ` : (t.status === 'approved' || t.status === 'rejected') ? `
+                        <div class="ticket-actions">
+                            <button class="btn" onclick="viewTicketDetail('${t.id}')">View Details</button>
+                        </div>
+                    ` : '';
+
+                    return `
+                        <div class="ticket-card" onclick="viewTicketDetail('${t.id}')" style="cursor: pointer;">
+                            <div class="ticket-header">
+                                <div>
+                                    <span class="ticket-id">${t.id}</span>
+                                    <div class="ticket-title">${t.title}</div>
+                                </div>
+                                <span class="badge ${getStatusBadgeClass(t.status)}">${statusLabel}</span>
+                            </div>
+                            <div class="ticket-meta">
+                                <span>Created: ${t.created_at ? t.created_at.slice(0, 10) : ''}</span>
+                                <span>Amount: <strong>${t.amount ? '₹' + t.amount.toLocaleString() : 'Unspecified'}</strong></span>
+                                <span style="margin-left: auto;">Assigned: ${approver.length > 0 ? approver[0].name : 'Unassigned'}</span>
+                            </div>
+                            <div class="ticket-body">${t.body}</div>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
+                                ${actionsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } catch (e) {
+                document.getElementById('ticketList').innerHTML = '<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading tickets: ' + e.message + '</div>';
+                console.error('Error loading tickets:', e);
+            }
+        }
+
+        async function actTicket(ticketId, action, text, reason) {
+            try {
+                const body = { action: action, text: text || '' };
+                if (reason) body.reason = reason;
+
+                const res = await fetch('/api/tickets/' + ticketId + '/action', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                if (!res.ok) {
+                    const err = await res.json();
+                    throw new Error(err.error || 'Action failed: ' + res.status);
+                }
+                loadTickets();
+                loadPending();
+            } catch (e) {
+                alert('Error performing action: ' + e.message);
+                console.error('Error acting on ticket:', e);
+            }
+        }
+
+        async function showApprovalModal(ticketId, action) {
+            const modal = document.getElementById('ticketDetailModal');
+            const title = document.getElementById('detailTitle');
+            const content = document.getElementById('detailContent');
+
+            // Get ticket from global cache or fetch it
+            let ticket = window.allTickets ? window.allTickets.find(t => t.id === ticketId) : null;
+            if (!ticket) {
+                try {
+                    const res = await fetch('/api/tickets');
+                    if (res.ok) {
+                        const tickets = await res.json();
+                        window.allTickets = tickets;
+                        ticket = tickets.find(t => t.id === ticketId);
+                    }
+                } catch (e) {
+                    console.error('Error fetching ticket:', e);
+                }
+            }
+
+            title.textContent = action === 'approve' ? 'Approve Request' : action === 'reject' ? 'Reject Request' : 'Request Additional Info';
+
+            let formHtml = '';
+            if (action === 'reject') {
+                formHtml = `
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; font-size: 0.85rem; color: var(--text-dark); margin-bottom: 0.5rem;">
+                            Reason for Rejection (required)
+                        </label>
+                        <textarea id="actionReason" class="form-textarea" placeholder="Please provide a reason..." rows="3"></textarea>
+                    </div>
+                `;
+            } else if (action === 'request_info') {
+                formHtml = `
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; font-size: 0.85rem; color: var(--text-dark); margin-bottom: 0.5rem;">
+                            Reason (required)
+                        </label>
+                        <textarea id="actionReason" class="form-textarea" placeholder="What additional information is needed?" rows="3"></textarea>
+                    </div>
+                `;
+            }
+
+            content.innerHTML = `
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 0.85rem; color: var(--text-muted);">Ticket ID</div>
+                    <div style="font-weight: 500;">${ticket ? ticket.id : 'Loading...'}</div>
+                </div>
+                <div style="padding: 1rem; background: #f8fafc; border-radius: 8px; border-left: 4px solid var(--primary-blue);">
+                    <h4 style="margin-bottom: 0.5rem;">${ticket ? ticket.title : 'Loading...'}</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">${ticket ? ticket.body : ''}</p>
+                </div>
+                ${formHtml}
+                <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                    <button class="btn" style="flex: 1;" onclick="closeTicketDetail()">Cancel</button>
+                    <button class="btn btn-${action === 'reject' ? 'danger' : 'success'}" style="flex: 1;" onclick="confirmAction('${ticketId}', '${action}')">
+                        ${action === 'reject' ? 'Reject' : action === 'approve' ? 'Approve' : 'Submit'}
+                    </button>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        function showCommentModal(ticketId) {
+            const modal = document.getElementById('ticketDetailModal');
+            const title = document.getElementById('detailTitle');
+            const content = document.getElementById('detailContent');
+
+            title.textContent = 'Add Comment';
+
+            content.innerHTML = `
+                <div id="commentContent">
+                    <div style="margin-bottom: 1rem;">
+                        <textarea id="commentText" class="form-textarea" placeholder="Add your comment..." rows="4"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
+                        <button class="btn" style="flex: 1;" onclick="closeTicketDetail()">Cancel</button>
+                        <button class="btn btn-success" style="flex: 1;" onclick="addComment('${ticketId}')">Add Comment</button>
+                    </div>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        async function confirmAction(ticketId, action) {
+            const reasonInput = document.getElementById('actionReason');
+            const reason = reasonInput ? reasonInput.value.trim() : '';
+
+            if (action === 'reject' && !reason) {
+                alert('Please provide a reason for rejection.');
+                return;
+            }
+
+            if (action === 'request_info' && !reason) {
+                alert('Please provide a reason.');
+                return;
+            }
+
+            await actTicket(ticketId, action, '', reason);
+            closeTicketDetail();
+        }
+
+        async function addComment(ticketId) {
+            const commentInput = document.getElementById('commentText');
+            const comment = commentInput.value.trim();
+
+            if (!comment) {
+                alert('Please enter a comment.');
+                return;
+            }
+
+            await actTicket(ticketId, 'comment', comment);
+            closeTicketDetail();
+        }
+
+        function closeTicketDetail() {
+            const modal = document.getElementById('ticketDetailModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+            const reasonInput = document.getElementById('actionReason');
+            if (reasonInput) reasonInput.value = '';
+        }
+
+        async function viewTicketDetail(ticketId) {
+            // Get ticket from global cache or fetch it
+            let ticket = window.allTickets ? window.allTickets.find(t => t.id === ticketId) : null;
+
+            if (!ticket) {
+                try {
+                    const res = await fetch('/api/tickets');
+                    if (res.ok) {
+                        const tickets = await res.json();
+                        window.allTickets = tickets;
+                        ticket = tickets.find(t => t.id === ticketId);
+                    }
+                } catch (e) {
+                    console.error('Error fetching ticket:', e);
+                }
+            }
+
+            if (!ticket) {
+                alert('Ticket not found');
+                return;
+            }
+
+            const modal = document.getElementById('ticketDetailModal');
+            const title = document.getElementById('detailTitle');
+            const content = document.getElementById('detailContent');
+
+            const approver = (ticket.approvers || []).map(a => employees[a] || { name: a, department: '' });
+            const currentUserId = currentAuthUser;
+            const isApprover = ticket.approvers && ticket.approvers.includes(currentUserId);
+            const isRequester = ticket.requester_id === currentUserId;
+            const requester = employees[ticket.requester_id] || { name: ticket.requester_id, department: '' };
+
+            const statusBadge = '<span class="badge badge-' + (ticket.status === 'rejected' ? 'rejected' : (ticket.status === 'approved' ? 'approved' : 'awaiting')) + '">' + ticket.status.replace('_', ' ').toUpperCase() + '</span>';
+
+            const canApprove = isApprover && ticket.status === 'open';
+
+            title.textContent = ticket.title + ' - Details';
+
+            content.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Ticket ID</div>
+                        <div style="font-weight: 500;">${ticket.id}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Status</div>
+                        <div>${statusBadge}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Requester</div>
+                        <div style="font-weight: 500;">${requester.name} (${requester.department})</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Assigned To</div>
+                        <div style="font-weight: 500;">${approver.length > 0 ? approver[0].name : 'Unassigned'}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Amount</div>
+                        <div style="font-weight: 500;">${ticket.amount ? '₹' + ticket.amount.toLocaleString() : 'Unspecified'}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Created</div>
+                        <div style="font-weight: 500;">${ticket.created_at ? new Date(ticket.created_at).toLocaleDateString() : 'N/A'}</div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Description</div>
+                    <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary-blue);">
+                        ${ticket.body}
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Approval Chain</div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        ${approver.length > 0 ? approver.map(a => '<span class="chain-step">' + (a.name || a) + '</span>').join(' → <span class="chain-arrow">→</span>') : '<span class="chain-step">No Approver</span>'}
+                    </div>
+                </div>
+                ${canApprove ? `
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 1rem;">
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Actions</div>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <button class="btn btn-success" onclick="showApprovalModal('${ticket.id}', 'approve')">Approve</button>
+                            <button class="btn btn-danger" onclick="showApprovalModal('${ticket.id}', 'reject')">Reject</button>
+                            <button class="btn" onclick="showApprovalModal('${ticket.id}', 'request_info')">Request Info</button>
+                        </div>
+                    </div>
+                ` : ''}
+                <div style="text-align: right; margin-top: 1rem;">
+                    <button class="btn" onclick="closeTicketDetail()">Close</button>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        function onBodyInput() {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(async () => {
+                const text = document.getElementById('reqBody').value;
+                if (!text.trim()) return;
+
+                const res = await fetch('/api/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: text })
+                });
+                const analysis = await res.json();
+
+                document.getElementById('prevAmount').textContent = analysis.amount ? '₹' + analysis.amount.toLocaleString() : 'None detected';
+                document.getElementById('prevUrgency').textContent = (analysis.urgency || 'NORMAL').toUpperCase();
+                document.getElementById('prevUrgency').style.color = analysis.urgency === 'high' ? '#dc2626' : '#183344';
+
+                const chainStr = (analysis.approval_chain || []).map(c => c[0] + ' (' + c[1] + ')').join(' → ');
+                document.getElementById('prevChain').textContent = chainStr || 'Line Manager';
+                document.getElementById('prevHours').textContent = '~' + analysis.predicted_hours + ' hours';
+
+                const alertBox = document.getElementById('prevAlert');
+                if (analysis.flag) {
+                    alertBox.style.display = 'block';
+                    alertBox.textContent = analysis.flag;
+                } else if (analysis.policy_match) {
+                    alertBox.style.display = 'block';
+                    alertBox.textContent = 'Governed by Policy: ' + analysis.policy_match;
+                } else {
+                    alertBox.style.display = 'none';
+                }
+            }, 300);
+        }
+
+        async function submitTicket() {
+            const title = document.getElementById('reqTitle').value;
+            const body = document.getElementById('reqBody').value;
+
+            if (!title.trim() || !body.trim()) {
+                alert('Please enter both title and description.');
+                return;
+            }
+
+            const res = await fetch('/api/tickets/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title: title, body: body })
+            });
+            const created = await res.json();
+
+            alert('Ticket ' + created.id + ' generated and auto-routed');
+            document.getElementById('reqTitle').value = '';
+            document.getElementById('reqBody').value = '';
+            switchTab('tickets');
+            loadTickets();
+        }
+
+        function handlePolicyKey(e) {
+            if (e.key === 'Enter') {
+                askPolicy();
+            }
+        }
+
+        async function loadBottlenecks() {
+            const res = await fetch('/api/bottlenecks');
+            const bottlenecks = await res.json();
+
+            const container = document.getElementById('bottleneckList');
+            const entries = Object.entries(bottlenecks).sort((a, b) => b[1] - a[1]);
+
+            container.innerHTML = entries.map(([dept, hours]) => {
+                const color = hours > 25 ? '#991b1b' : '#166534';
+                const bg = hours > 25 ? '#fee2e2' : '#dcfce7';
+                return '<div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem; background: ' + bg + '; border-radius: 8px; border-left: 4px solid ' + color + ';">' +
+                    '<span style="font-weight: 600; color: #183344;">' + dept + '</span>' +
+                    '<span style="color: ' + color + '; font-weight: 700;">' + hours.toFixed(1) + ' hrs</span>' +
+                '</div>';
+            }).join('');
+        }
+
+        async function loadPending() {
+            const container = document.getElementById('pendingGrid');
+            const emptyMsg = document.getElementById('pendingEmpty');
+            const loadingIndicator = document.getElementById('pendingLoading');
+
+            container.innerHTML = '';
+            emptyMsg.style.display = 'none';
+            loadingIndicator.style.display = 'flex';
+
+            try {
+                const res = await fetch('/api/pending');
+                if (!res.ok) throw new Error('Failed to load pending: ' + res.status);
+                const pending = await res.json();
+
+                loadingIndicator.style.display = 'none';
+
+                if (!pending || pending.length === 0) {
+                    emptyMsg.style.display = 'block';
+                    return;
+                }
+
+                const statusMap = {
+                    'open': 'Pending Approval',
+                    'awaiting_approval': 'Pending Approval',
+                    'awaiting_ack': 'Awaiting Acknowledgement',
+                    'awaiting_info': 'Awaiting Info',
+                    'in_progress': 'In Progress',
+                    'in_review': 'In Review',
+                    'assigned': 'Assigned to Department',
+                    'resolved': 'Resolved',
+                    'approved': 'Approved',
+                    'rejected': 'Rejected',
+                    'closed': 'Closed',
+                    'auto_approved': 'Auto Approved'
+                };
+
+                const badgeClassMap = {
+                    'open': 'badge-awaiting',
+                    'awaiting_approval': 'pending-badge',
+                    'awaiting_ack': 'awaiting-biz-badge',
+                    'awaiting_info': 'awaiting-rev-badge',
+                    'awaiting_info': 'awaiting-rev-badge',
+                    'in_review': 'in-review-badge',
+                    'in_progress': 'badge-in-progress',
+                    'assigned': 'awaiting-biz-badge',
+                    'resolved': 'badge-resolved',
+                    'approved': 'badge-approved',
+                    'rejected': 'badge-rejected',
+                    'closed': 'badge-approved',
+                    'auto_approved': 'badge-approved'
+                };
+
+                const currentUserId = currentAuthUser;
+
+                for (const t of pending) {
+                    const emp = employees[t.requester_id] || {};
+                    const approver = (t.approvers && t.approvers[0])
+                        ? (employees[t.approvers[0]] || { name: t.approvers[0] })
+                        : (t.assignee_ids && t.assignee_ids[0]
+                            ? (employees[t.assignee_ids[0]] || { name: t.assignee_ids[0] })
+                            : { name: 'Unassigned' });
+
+                    const isApprover = t.approvers && t.approvers.includes(currentUserId);
+                    const isRequester = t.requester_id === currentUserId;
+                    const isAdminOrDeptHead = ['Department Head', 'Director', 'Administrator'].includes(
+                        employees[currentUserId]?.role || ''
+                    );
+
+                    const card = document.createElement('div');
+                    card.className = 'pending-card';
+                    card.innerHTML = `
+                        <div class="pending-header">
+                            <div>
+                                <div class="pending-title">${t.title}</div>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                                    <span class="badge ${badgeClassMap[t.status] || 'badge-awaiting'}">${statusMap[t.status] || t.status.replace('_', ' ').toUpperCase()}</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">ID: ${t.id}</span>
+                                </div>
+                                <div class="pending-info">
+                                    <div>
+                                        <span style="color: var(--text-muted);">Requester</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${emp.name || t.requester_id}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Assigned To</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${approver.name || 'Unassigned'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Department</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${(employees[t.requester_id] || {}).department || 'N/A'}</div>
+                                    </div>
+                                    <div>
+                                        <span style="color: var(--text-muted);">Submitted</span>
+                                        <div style="color: var(--text-dark); font-weight: 500;">${t.created_at ? t.created_at.slice(0, 10) : 'N/A'}</div>
+                                    </div>
+                                </div>
+                                ${t.amount ? `<div style="margin-top: 0.5rem; font-size: 0.85rem;"><span style="color: var(--text-muted);">Amount:</span> <strong style="color: var(--text-dark);">₹${t.amount.toLocaleString()}</strong></div>` : ''}
+                            </div>
+                        </div>
+                        <button class="btn" style="width: 100%; padding: 0.7rem; font-size: 0.9rem;" onclick="viewRequestDetails('${t.id}', '${t.status}', '${t.requester_id}')">View Details</button>
+                    `;
+                    container.appendChild(card);
+                }
+            } catch (e) {
+                loadingIndicator.style.display = 'none';
+                container.innerHTML = `<div style="padding: 2rem; text-align: center; color: #dc2626;">Error loading pending requests: ${e.message}</div>`;
+                console.error(e);
+            }
+        }
+
+        async function viewRequestDetails(ticketId, ticketStatus, ticketRequesterId) {
+            // Fetch ticket details for the modal
+            let ticket = null;
+            try {
+                const res = await fetch('/api/tickets/' + ticketId);
+                if (res.ok) {
+                    ticket = await res.json();
+                }
+            } catch (e) {
+                console.error('Error fetching ticket:', e);
+            }
+
+            if (!ticket) {
+                alert('Ticket not found or access denied');
+                return;
+            }
+
+            const modal = document.getElementById('ticketDetailModal');
+            const title = document.getElementById('detailTitle');
+            const content = document.getElementById('detailContent');
+
+            const approver = (ticket.approvers || []).map(a => employees[a] || { name: a, department: '' });
+            const currentUserId = currentAuthUser;
+            const isApprover = ticket.approvers && ticket.approvers.includes(currentUserId);
+            const isRequester = ticket.requester_id === currentUserId;
+            const requester = employees[ticket.requester_id] || { name: ticket.requester_id, department: '' };
+
+            const statusBadge = '<span class="badge badge-' + (ticket.status === 'rejected' ? 'rejected' : (ticket.status === 'approved' ? 'approved' : (ticket.status === 'awaiting_info' ? 'awaiting-rev-badge' : 'badge-awaiting'))) + '">' + ticket.status.replace('_', ' ').toUpperCase() + '</span>';
+
+            const canApprove = isApprover && ticket.status === 'open';
+
+            title.textContent = ticket.title + ' - Details';
+
+            content.innerHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Ticket ID</div>
+                        <div style="font-weight: 500;">${ticket.id}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Status</div>
+                        <div>${statusBadge}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Requester</div>
+                        <div style="font-weight: 500;">${requester.name} (${requester.department})</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Assigned To</div>
+                        <div style="font-weight: 500;">${approver.length > 0 ? approver[0].name : 'Unassigned'}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Amount</div>
+                        <div style="font-weight: 500;">${ticket.amount ? '₹' + ticket.amount.toLocaleString() : 'Unspecified'}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Created</div>
+                        <div style="font-weight: 500;">${ticket.created_at ? new Date(ticket.created_at).toLocaleDateString() : 'N/A'}</div>
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Description</div>
+                    <div style="background: #f8fafc; padding: 1rem; border-radius: 8px; border-left: 4px solid var(--primary-blue);">
+                        ${ticket.body}
+                    </div>
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Approval Chain</div>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        ${approver.length > 0 ? approver.map(a => '<span class="chain-step">' + (a.name || a) + '</span>').join(' → <span class="chain-arrow">→</span>') : '<span class="chain-step">No Approver</span>'}
+                    </div>
+                </div>
+                ${canApprove ? `
+                    <div style="border-top: 1px solid var(--border-color); padding-top: 1rem; margin-top: 1rem;">
+                        <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">Actions</div>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <button class="btn btn-success" onclick="showApprovalModal('${ticket.id}', 'approve')">Approve</button>
+                            <button class="btn btn-danger" onclick="showApprovalModal('${ticket.id}', 'reject')">Reject</button>
+                            <button class="btn" onclick="showApprovalModal('${ticket.id}', 'request_info')">Request Info</button>
+                        </div>
+                    </div>
+                ` : ''}
+                <div style="text-align: right; margin-top: 1rem;">
+                    <button class="btn" onclick="closeTicketDetail()">Close</button>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        async function askPolicy() {
+            const q = document.getElementById('policyQuery').value;
+            if (!q.trim()) return;
+
+            const res = await fetch('/api/policy/ask', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ question: q })
+            });
+            const answer = await res.json();
+
+            const box = document.getElementById('policyResponse');
+            box.style.display = 'block';
+            document.getElementById('policyDocTitle').textContent = answer.policy || 'General Knowledge';
+            document.getElementById('policyDocBody').textContent = answer.answer;
+        }
+
+        async function logout() {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/login';
+        }
+
+        window.onload = init;
+
+        // Handle direct navigation to /requests/:ticketId
+        function handleDirectAccess() {
+            // First check URL hash
+            const hash = window.location.hash;
+            const match = hash.match(/\/requests\/(.+)/);
+            let ticketId = null;
+            if (match) {
+                ticketId = match[1];
+            }
+
+            // Also check server-side rendered request_id (from /requests/:id route)
+            if (!ticketId && typeof selectedTicketId !== 'undefined') {
+                ticketId = selectedTicketId;
+            }
+
+            if (ticketId) {
+                switchTab('requests', document.querySelector('.tab-btn[onclick*="requests"]'));
+                setTimeout(() => {
+                    viewRequestDetails(ticketId);
+                }, 100);
+            }
+        }
+
+        // Show error message from server
+        function showError(msg) {
+            const errorDiv = document.getElementById('errorMessage');
+            if (msg) {
+                const errorText = document.getElementById('errorText');
+                errorText.textContent = msg;
+                errorDiv.style.display = 'flex';
+            } else {
+                errorDiv.style.display = 'none';
+            }
+        }
+
+        function closeError() {
+            document.getElementById('errorMessage').style.display = 'none';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            handleDirectAccess();
+        });
+    </script>
+</body>
+</html>

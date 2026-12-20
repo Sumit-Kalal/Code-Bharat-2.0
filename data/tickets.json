@@ -1,0 +1,602 @@
+{
+  "tickets": {
+    "T0001": {
+      "id": "T0001",
+      "created_at": "2026-12-20T06:33:11.576625",
+      "requester_id": "E01",
+      "title": "Laptop repair request",
+      "body": "Need urgent repair for laptop keyboard, around \u20b915,000 for parts and labor",
+      "amount": 15000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0002": {
+      "id": "T0002",
+      "created_at": "2026-12-20T06:33:11.576666",
+      "requester_id": "E02",
+      "title": "Office stationery",
+      "body": "Request for pens, notebooks, and staplers - total around \u20b93,500",
+      "amount": 3500,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "recipients": [
+        "E02",
+        "E05"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0003": {
+      "id": "T0003",
+      "created_at": "2026-12-20T06:33:11.576674",
+      "requester_id": "E03",
+      "title": "Team lunch budget",
+      "body": "Planning team lunch for E16 team - need budget approval \u20b918,000",
+      "amount": 18000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E06"
+      ],
+      "recipients": [
+        "E03",
+        "E06"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0004": {
+      "id": "T0004",
+      "created_at": "2026-12-20T06:33:11.576679",
+      "requester_id": "E04",
+      "title": "Conference room booking",
+      "body": "Book conference room with projector setup for client demo on Friday",
+      "amount": null,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "recipients": [
+        "E04",
+        "E05"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0005": {
+      "id": "T0005",
+      "created_at": "2026-12-20T06:33:11.576684",
+      "requester_id": "E05",
+      "title": "IT helpdesk support",
+      "body": "Need setup for new monitor for E18 workstation, around \u20b98,000",
+      "amount": 8000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "recipients": [
+        "E05",
+        "E05"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0006": {
+      "id": "T0006",
+      "created_at": "2026-12-20T06:33:11.576689",
+      "requester_id": "E06",
+      "title": "Uniform procurement",
+      "body": "Need safety uniforms for operations team - \u20b912,000 for 20 sets",
+      "amount": 12000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E06"
+      ],
+      "recipients": [
+        "E06",
+        "E06"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0007": {
+      "id": "T0007",
+      "created_at": "2026-12-20T06:33:11.576705",
+      "requester_id": "E07",
+      "title": "Parking pass renewal",
+      "body": "Annual parking pass renewal for E04 - \u20b99,500",
+      "amount": 9500,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E07"
+      ],
+      "recipients": [
+        "E07",
+        "E07"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0008": {
+      "id": "T0008",
+      "created_at": "2026-12-20T06:33:11.576710",
+      "requester_id": "E08",
+      "title": "Software license",
+      "body": "Need renewal of Jira license for team - \u20b922,000",
+      "amount": 22000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E08"
+      ],
+      "recipients": [
+        "E08",
+        "E08"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0009": {
+      "id": "T0009",
+      "created_at": "2026-12-20T06:33:11.576715",
+      "requester_id": "E09",
+      "title": "Plant purchase",
+      "body": "Office plants for new workspace area - \u20b94,200",
+      "amount": 4200,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E09"
+      ],
+      "recipients": [
+        "E09",
+        "E09"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0010": {
+      "id": "T0010",
+      "created_at": "2026-12-20T06:33:11.576720",
+      "requester_id": "E10",
+      "title": "Water cooler service",
+      "body": "Monthly water cooler maintenance service - \u20b96,500",
+      "amount": 6500,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E10"
+      ],
+      "recipients": [
+        "E10",
+        "E10"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0011": {
+      "id": "T0011",
+      "created_at": "2026-12-20T06:33:11.576726",
+      "requester_id": "E11",
+      "title": "Server upgrade",
+      "body": "Need new server RAM and SSD upgrade - quoted \u20b975,000",
+      "amount": 75000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [],
+      "recipients": [
+        "E11"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0012": {
+      "id": "T0012",
+      "created_at": "2026-12-20T06:33:11.576732",
+      "requester_id": "E12",
+      "title": "Conference registration",
+      "body": "Register E01 and E02 for TechConf 2026 - \u20b945,000 total",
+      "amount": 45000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [],
+      "recipients": [
+        "E12"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0013": {
+      "id": "T0013",
+      "created_at": "2026-12-20T06:33:11.576737",
+      "requester_id": "E13",
+      "title": "Desk furniture",
+      "body": "Ergonomic chairs for new hires - 5 chairs at \u20b918,000 each = \u20b990,000",
+      "amount": 18000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E13"
+      ],
+      "recipients": [
+        "E13",
+        "E13"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0014": {
+      "id": "T0014",
+      "created_at": "2026-12-20T06:33:11.576742",
+      "requester_id": "E14",
+      "title": "Training course",
+      "body": "AWS certification training for E02 - \u20b938,000 course fees",
+      "amount": 38000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [],
+      "recipients": [
+        "E14"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0015": {
+      "id": "T0015",
+      "created_at": "2026-12-20T06:33:11.576747",
+      "requester_id": "E15",
+      "title": "Security audit",
+      "body": "External security audit for Q4 compliance - \u20b965,000",
+      "amount": 65000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [],
+      "recipients": [
+        "E15"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0016": {
+      "id": "T0016",
+      "created_at": "2026-12-20T06:33:11.576752",
+      "requester_id": "E16",
+      "title": "Catering service",
+      "body": "Client appreciation lunch - \u20b932,000 for 30 people",
+      "amount": 32000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "recipients": [
+        "E16",
+        "E05"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0017": {
+      "id": "T0017",
+      "created_at": "2026-12-20T06:33:11.576756",
+      "requester_id": "E17",
+      "title": "New hire onboarding",
+      "body": "Onboarding kit for 2 new hires including laptops - \u20b955,000",
+      "amount": 55000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E06"
+      ],
+      "recipients": [
+        "E17",
+        "E06"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0018": {
+      "id": "T0018",
+      "created_at": "2026-12-20T06:33:11.576760",
+      "requester_id": "E18",
+      "title": "Vendor evaluation trip",
+      "body": "Travel to evaluate manufacturing vendor - \u20b948,000 total",
+      "amount": 48000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E09"
+      ],
+      "recipients": [
+        "E18",
+        "E09"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0019": {
+      "id": "T0019",
+      "created_at": "2026-12-20T06:33:11.576765",
+      "requester_id": "E01",
+      "title": "Legal consultation",
+      "body": "Contract review for new supplier agreement - \u20b928,000",
+      "amount": 28000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0020": {
+      "id": "T0020",
+      "created_at": "2026-12-20T06:33:11.576771",
+      "requester_id": "E02",
+      "title": "Data center migration",
+      "body": "Migrate on-prem servers to hybrid cloud - budget \u20b9350,000",
+      "amount": 350000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05",
+        "E11"
+      ],
+      "recipients": [
+        "E02",
+        "E05",
+        "E11"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0021": {
+      "id": "T0021",
+      "created_at": "2026-12-20T06:33:11.576776",
+      "requester_id": "E03",
+      "title": "Office renovation",
+      "body": "Q2 office renovation - new partitions and flooring - \u20b9420,000",
+      "amount": 420000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E06",
+        "E11"
+      ],
+      "recipients": [
+        "E03",
+        "E06",
+        "E11"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0022": {
+      "id": "T0022",
+      "created_at": "2026-12-20T06:33:11.576790",
+      "requester_id": "E04",
+      "title": "ERP system upgrade",
+      "body": "SAP S/4HANA licensing and implementation - \u20b9480,000",
+      "amount": 480000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E07",
+        "E11"
+      ],
+      "recipients": [
+        "E04",
+        "E07",
+        "E11"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0023": {
+      "id": "T0023",
+      "created_at": "2026-12-20T06:33:11.576798",
+      "requester_id": "E05",
+      "title": "Security infrastructure",
+      "body": "Deploy enterprise-grade firewalls - \u20b9290,000",
+      "amount": 290000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05",
+        "E11"
+      ],
+      "recipients": [
+        "E05",
+        "E05",
+        "E11"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0024": {
+      "id": "T0024",
+      "created_at": "2026-12-20T06:33:11.576803",
+      "requester_id": "E06",
+      "title": "HR software subscription",
+      "body": "BambooHR premium plan for 25 employees - \u20b9180,000",
+      "amount": 180000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E06",
+        "E11"
+      ],
+      "recipients": [
+        "E06",
+        "E06",
+        "E11"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0025": {
+      "id": "T0025",
+      "created_at": "2026-12-20T06:33:11.576807",
+      "requester_id": "E07",
+      "title": "Marketing campaign",
+      "body": "Q4 digital marketing campaign across 3 channels - \u20b9320,000",
+      "amount": 320000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E07",
+        "E11"
+      ],
+      "recipients": [
+        "E07",
+        "E07",
+        "E11"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0026": {
+      "id": "T0026",
+      "created_at": "2026-12-20T06:33:11.576812",
+      "requester_id": "E08",
+      "title": "Office expansion",
+      "body": "Expand to new 5,000 sq ft office space - \u20b9650,000 deposit",
+      "amount": 650000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "recipients": [
+        "E08",
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0027": {
+      "id": "T0027",
+      "created_at": "2026-12-20T06:33:11.576818",
+      "requester_id": "E09",
+      "title": "R&D project funding",
+      "body": "AI research project budget for next 6 months - \u20b91,200,000",
+      "amount": 1200000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "recipients": [
+        "E09",
+        "E09",
+        "E11",
+        "E12"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0028": {
+      "id": "T0028",
+      "created_at": "2026-12-20T06:33:11.576824",
+      "requester_id": "E10",
+      "title": "Fleet vehicle purchase",
+      "body": "5 new company vehicles for field staff - \u20b9750,000",
+      "amount": 750000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E12"
+      ],
+      "recipients": [
+        "E10",
+        "E12"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0029": {
+      "id": "T0029",
+      "created_at": "2026-12-20T06:33:11.576829",
+      "requester_id": "E11",
+      "title": "Insurance policy",
+      "body": "Annual comprehensive business insurance renewal - \u20b9580,000",
+      "amount": 580000,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E12"
+      ],
+      "recipients": [
+        "E11",
+        "E12"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0030": {
+      "id": "T0030",
+      "created_at": "2026-12-20T06:37:55.238119",
+      "requester_id": "E01",
+      "title": "5 laptops required for freshers.",
+      "body": "5 laptops required for freshers",
+      "amount": null,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "recipients": [
+        "E01",
+        "E05"
+      ],
+      "notifications_sent": [],
+      "history": []
+    },
+    "T0031": {
+      "id": "T0031",
+      "created_at": "2026-12-20T07:14:05.077588",
+      "requester_id": "E01",
+      "title": "Test ticket from API",
+      "body": "This is a test ticket for debugging purposes",
+      "amount": null,
+      "status": "open",
+      "assignee_ids": [],
+      "approvers": [
+        "E05"
+      ],
+      "recipients": [
+        "E05",
+        "E01"
+      ],
+      "notifications_sent": [],
+      "history": []
+    }
+  },
+  "next_id": 32
+}

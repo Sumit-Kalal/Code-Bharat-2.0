@@ -1,0 +1,139 @@
+{
+  "E01": {
+    "id": "E01",
+    "password": "1234",
+    "name": "Rohan Desai",
+    "department": "Engineering",
+    "role": "Developer",
+    "reports_to": "E05"
+  },
+  "E02": {
+    "id": "E02",
+    "password": "1234",
+    "name": "Neha Kulkarni",
+    "department": "Engineering",
+    "role": "Developer",
+    "reports_to": "E05"
+  },
+  "E03": {
+    "id": "E03",
+    "password": "1234",
+    "name": "Imran Shaikh",
+    "department": "Operations",
+    "role": "Coordinator",
+    "reports_to": "E06"
+  },
+  "E04": {
+    "id": "E04",
+    "password": "1234",
+    "name": "Kiran Patil",
+    "department": "Admin",
+    "role": "Operations Coordinator",
+    "reports_to": "E05"
+  },
+  "E05": {
+    "id": "E05",
+    "password": "1234",
+    "name": "Ms Fernandes",
+    "department": "Engineering",
+    "role": "Department Head"
+  },
+  "E06": {
+    "id": "E06",
+    "password": "1234",
+    "name": "Suresh Hegde",
+    "department": "Operations",
+    "role": "Department Head",
+    "reports_to": "E06"
+  },
+  "E07": {
+    "id": "E07",
+    "password": "1234",
+    "name": "Anita Joshi",
+    "department": "Admin",
+    "role": "Department Head",
+    "reports_to": "E07"
+  },
+  "E08": {
+    "id": "E08",
+    "password": "1234",
+    "name": "Priya Nair",
+    "department": "IT",
+    "role": "IT Manager",
+    "reports_to": "E09"
+  },
+  "E09": {
+    "id": "E09",
+    "password": "1234",
+    "name": "Vikram Rao",
+    "department": "IT",
+    "role": "Department Head"
+  },
+  "E10": {
+    "id": "E10",
+    "password": "1234",
+    "name": "Mr Shetty",
+    "department": "Finance",
+    "role": "Finance Controller",
+    "reports_to": "E12"
+  },
+  "E11": {
+    "id": "E11",
+    "password": "1234",
+    "name": "Lakshmi Iyer",
+    "department": "Finance",
+    "role": "Finance Head",
+    "reports_to": "E12"
+  },
+  "E12": {
+    "id": "E12",
+    "password": "1234",
+    "name": "Arjun Mehta",
+    "department": "Management",
+    "role": "Director"
+  },
+  "E13": {
+    "id": "E13",
+    "password": "1234",
+    "name": "Divya Bhat",
+    "department": "Procurement",
+    "role": "Procurement Officer"
+  },
+  "E14": {
+    "id": "E14",
+    "password": "1234",
+    "name": "Manjunath Gowda",
+    "department": "Procurement",
+    "role": "Procurement Head"
+  },
+  "E15": {
+    "id": "E15",
+    "password": "1234",
+    "name": "Farhan Khan",
+    "department": "HR",
+    "role": "HR Head"
+  },
+  "E16": {
+    "id": "E16",
+    "password": "1234",
+    "name": "Shweta Pawar",
+    "department": "Engineering",
+    "role": "Team Lead"
+  },
+  "E17": {
+    "id": "E17",
+    "password": "1234",
+    "name": "Rahul Verma",
+    "department": "Operations",
+    "role": "Team Lead",
+    "reports_to": "E06"
+  },
+  "E18": {
+    "id": "E18",
+    "password": "1234",
+    "name": "Zoya Singh",
+    "department": "IT",
+    "role": "Support Engineer",
+    "reports_to": "E07"
+  }
+}
