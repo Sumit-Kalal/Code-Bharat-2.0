@@ -1370,13 +1370,13 @@
     },
     "T0043": {
       "id": "T0043",
-      "created_at": "2026-12-20T13:02:45.264029",
+      "created_at": "2026-12-20T13:42:45.536786",
       "requester_id": "E01",
       "requester_name": "Rohan Desai",
       "department": "Engineering",
-      "title": "New laptop needed",
-      "body": "My laptop keeps crashing, need new one around 70,000",
-      "amount": 70000,
+      "title": "Coffee machine damaged.",
+      "body": "The floor's coffee machine is broken and we need 50000 to fix it",
+      "amount": 500,
       "status": "open",
       "workflow_stage": "submitted",
       "assignee_ids": [],
@@ -1387,12 +1387,12 @@
       "current_approver_id": "E05",
       "assigned_by_id": null,
       "recipients": [
-        "E05",
-        "E01"
+        "E01",
+        "E05"
       ],
       "work_history": [
         {
-          "at": "2026-12-20T13:02:45.264029",
+          "at": "2026-12-20T13:42:45.536786",
           "stage": "submitted",
           "by": "E01",
           "details": "Request submitted"
@@ -1400,44 +1400,8 @@
       ],
       "history": [],
       "notifications_sent": [],
-      "last_activity": "2026-12-20T13:02:45.264029"
-    },
-    "T0044": {
-      "id": "T0044",
-      "created_at": "2026-12-20T13:02:45.266598",
-      "requester_id": "E03",
-      "requester_name": "Imran Shaikh",
-      "department": "Operations",
-      "title": "Office chairs",
-      "body": "Need 50 chairs before 15th, quoted 1,80,000",
-      "amount": 180000,
-      "status": "open",
-      "workflow_stage": "submitted",
-      "assignee_ids": [],
-      "approvers": [
-        "E06",
-        "E11"
-      ],
-      "current_approver": "E06",
-      "current_approver_id": "E06",
-      "assigned_by_id": null,
-      "recipients": [
-        "E03",
-        "E11",
-        "E06"
-      ],
-      "work_history": [
-        {
-          "at": "2026-12-20T13:02:45.266598",
-          "stage": "submitted",
-          "by": "E03",
-          "details": "Request submitted"
-        }
-      ],
-      "history": [],
-      "notifications_sent": [],
-      "last_activity": "2026-12-20T13:02:45.266598"
+      "last_activity": "2026-12-20T13:42:45.536786"
     }
   },
-  "next_id": 45
+  "next_id": 44
 }
